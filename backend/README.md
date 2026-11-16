@@ -3,17 +3,26 @@
 Independent Java 17 / Spring Boot 3.5 application with Spring Web, Bean Validation,
 and Actuator. It has its own Maven build and no dependency on the Vaadin frontend.
 
+For first-time setup, follow the [main setup guide](../README.md). It covers Java,
+both app terminals, local configuration, environment variables, Ollama, and the CLI.
+
 ## Run
 
 From `backend/`, with JDK 17+ installed and `JAVA_HOME` set:
 
 ```powershell
-Copy-Item config.local.properties.example config.local.properties
+if (-not (Test-Path .\config.local.properties)) {
+    Copy-Item .\config.local.properties.example .\config.local.properties
+}
 ```
 
 Edit the ignored `config.local.properties` and replace the password placeholder.
-Alternatively set `STUDY_USERNAME` and `STUDY_PASSWORD` in this terminal. The backend
-refuses to start with a missing password or the example placeholder.
+Alternatively use `STUDY_AUTH_USERNAME` and `STUDY_AUTH_PASSWORD` in this terminal,
+as shown in the main guide's environment-only setup. These direct Spring overrides
+also take priority over a local file. `STUDY_USERNAME`/`STUDY_PASSWORD` are fallback
+aliases and do not override explicit authentication values in that file. The backend
+refuses to start with a missing password or the example placeholder. `.env.local`
+is not loaded automatically.
 
 ```powershell
 .\mvnw.cmd spring-boot:run

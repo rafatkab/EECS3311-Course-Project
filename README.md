@@ -1,290 +1,288 @@
-# EECS3311 Course Project
+# Study Planner — EECS 3311
 
-- [Frontend](frontend/README.md): Vaadin Flow application using Java 17, Spring Boot, and Maven.
-- [Backend](backend/README.md): independent Spring Boot REST backend on port 8081.
-- `documentation/`: course project reports and diagrams.
+Courses, uploaded materials, AI summaries and concepts, course chat, study plans,
+flashcards, quizzes, grading, and a calendar. The browser and command-line interfaces
+use the same backend and database.
 
-Start the frontend:
+These instructions use **Windows PowerShell**. Keep the backend and frontend running
+in **separate terminals**. Follow the steps in order on your first run.
+
+| Component | Technology | Default address |
+|---|---|---|
+| Frontend | Java / Vaadin Flow 24.10.7 | http://localhost:8080 |
+| Backend | Java / Spring Boot 3.5.16 / H2 | http://localhost:8081 |
+| AI service | Local Ollama with `qwen2.5:1.5b` | http://localhost:11434 |
+
+## 1. Prerequisites and Java setup
+
+Install **Git**, a **JDK 17** (not just a Java runtime), and
+[Ollama for Windows](https://docs.ollama.com/windows) for the AI features.
+The Maven wrappers download Maven and project dependencies. Vaadin manages its
+frontend tooling during the build; normal setup does not need a separate Maven
+installation or an `npm install` command. The first build and model download need
+internet access and may take several minutes.
+
+Clone the project, or open PowerShell in the root of an existing checkout:
 
 ```powershell
-cd frontend
-.\mvnw.cmd spring-boot:run
+git clone https://github.com/rafatkab/EECS3311-Course-Project.git
+cd EECS3311-Course-Project
 ```
 
-Requires JDK 17+ with `JAVA_HOME` set. Open <http://localhost:8080> after startup.
+Set Java in **each new terminal**. Replace the example with your actual JDK folder.
+`JAVA_HOME` must point to the JDK directory, not its `bin` folder or `java.exe`.
 
-Start the backend in a separate terminal from the repository root:
+```powershell
+$env:JAVA_HOME='C:\Program Files\Java\jdk-17'
+$env:Path="$env:JAVA_HOME\bin;$env:Path"
+java -version
+javac -version
+```
+
+Both version commands should report Java 17. `$env:` assignments affect this terminal
+and programs started from it. To save `JAVA_HOME` for future terminals, run this once
+and reopen the terminals:
+
+```powershell
+[Environment]::SetEnvironmentVariable('JAVA_HOME', 'C:\Program Files\Java\jdk-17', 'User')
+```
+
+If `java` is missing or still uses a different version, add `$env:JAVA_HOME\bin` to
+that terminal's `Path` as shown above.
+
+## 2. Configure and start the backend — terminal 1
+
+From the project root, create a local configuration file on the first run:
 
 ```powershell
 cd backend
-Copy-Item config.local.properties.example config.local.properties
-# Edit config.local.properties and replace the password placeholder before starting.
-.\mvnw.cmd spring-boot:run
+if (-not (Test-Path .\config.local.properties)) {
+    Copy-Item .\config.local.properties.example .\config.local.properties
+}
+notepad .\config.local.properties
 ```
 
-Verify it at <http://localhost:8081/actuator/health>.
-
-F01 **Course Creation** is available in the frontend. Sign in with your locally
-configured backend credentials, then create courses with a name, description, start
-date, and end date. Courses are stored in the backend's local H2 database.
-
-## Learning materials (F02)
-
-Open a course by clicking its card (or focus it and press Enter). Select **Upload
-learning materials** to choose one or more PDF, DOCX, or UTF-8 TXT files. Each file
-must be at most 10 MiB. Saved materials appear in that course; **View text** displays
-the extracted content; **Download original** saves the complete original file.
-**Back to courses** returns to the dashboard.
-
-Try `documentation/samples/f02-notes.txt`. Unsupported, empty, corrupt, encrypted,
-or text-free files show an error. Scans require OCR outside the app. Upload and text
-extraction are deterministic.
-
-## Document summaries (F03, local Ollama)
-
-Install [Ollama for Windows](https://docs.ollama.com/windows), then download the model:
-
-```powershell
-ollama pull qwen2.5:1.5b
-```
-
-Ollama must be running at `http://localhost:11434`. If it is not already running,
-start it with `ollama serve`. Add these settings to the ignored
-`backend/config.local.properties`, keeping your existing authentication settings:
+Set the following properties. Choose your own password and replace the placeholder;
+keep the property names exactly as shown:
 
 ```properties
+study.auth.username=student
+study.auth.password=REPLACE_WITH_YOUR_LOCAL_PASSWORD
 study.ai.base-url=http://localhost:11434/v1
 study.ai.model=qwen2.5:1.5b
 study.ai.api-key=
 study.ai.token-limit-field=max_tokens
 ```
 
-Restart both apps. Open a course and click **Summarize document** beside a material.
-The UI shows progress, then the summary and supporting source quotations. **View
-saved summary** reads the stored result without a model call. **Regenerate summary**
-requests a replacement; failures preserve the previous summary. Navigation does
-not cancel an in-progress backend request; its result can be viewed later.
+Save the file. **There is no built-in default password.** The backend rejects a
+missing password or the example placeholder. For a first setup, letters and numbers
+avoid `.properties` escape rules. Use this same account in the browser and CLI.
+There is no sign-up page. Keep the username stable: changing it gives you a different
+course owner identity and does not transfer existing courses.
 
-The agent summarizes sections, synthesizes longer documents, checks exact source
-quotations, and retries malformed output once. Input must contain 40–32,000
-characters. Quotes are checked, but the summary's factual accuracy still needs
-human review. No hosted API key is needed for local Ollama.
-
-## Command-line interface (F01–F03)
-
-With the backend running, run from the repository root using Java 17+:
+Start the backend from `backend/`, after setting Java as in step 1:
 
 ```powershell
+$env:BACKEND_PORT='8081'
+.\mvnw.cmd spring-boot:run
+```
+
+Keep that terminal running. Open http://localhost:8081/actuator/health in a browser
+or run the following from another terminal:
+
+```powershell
+Invoke-RestMethod http://localhost:8081/actuator/health
+```
+
+A working backend reports `status: UP`. Port 8081 is the API, not the graphical
+application; its root URL may return an error.
+
+H2 creates its database automatically under `backend/data/`. No separate database
+installation or manual schema setup is needed. Saved courses and resources survive
+restarts. Always launch from `backend/` so the database and local settings use the
+expected paths. Run **only one backend** against this database.
+
+## 3. Configure and start the frontend — terminal 2
+
+Open a **new PowerShell terminal in the project root**, set Java as in step 1, then:
+
+```powershell
+cd frontend
+$env:PORT='8080'
+$env:BACKEND_URL='http://localhost:8081'
+.\mvnw.cmd spring-boot:run
+```
+
+Keep this terminal running. Wait for startup/frontend preparation to finish, then
+open **http://localhost:8080**. Sign in with the username and password from step 2.
+The frontend has no separate password configuration.
+
+If the backend uses a different port, update `BACKEND_URL` in the frontend and CLI
+terminals. Restart the frontend after changing its environment variables.
+
+## 4. Set up Ollama
+
+Download the model named in the backend configuration:
+
+```powershell
+ollama pull qwen2.5:1.5b
+ollama list
+Invoke-RestMethod http://localhost:11434/api/tags
+```
+
+The model should appear in the list, and the last command should return the local
+service's model information. Ollama for Windows normally runs in the background.
+If it is not running, start it in another terminal:
+
+```powershell
+ollama serve
+```
+
+Do not start a second Ollama server if port 11434 is already in use. Keep Ollama
+running during AI generation. The model name must match `study.ai.model` exactly.
+Local Ollama needs **no API key**; leave `study.ai.api-key` empty. Restart the backend
+if you change its model or configuration.
+
+Course creation, uploads, and reading saved results work without Ollama. Generating
+new summaries, concepts, chat answers, plans, flashcards, quizzes, and AI-assisted
+grades needs the configured AI service. AI output still needs review.
+
+## 5. Use the CLI — terminal 3
+
+Open PowerShell in the **project root**, set Java as in step 1, and configure the
+CLI to use the same account as the backend. The frontend is not needed for CLI-only use.
+
+```powershell
+$env:STUDY_USERNAME='student'
+$env:BACKEND_URL='http://localhost:8081'
 java cli/StudyPlannerCli.java help
 java cli/StudyPlannerCli.java list
-java cli/StudyPlannerCli.java create "EECS 3311" "Software design" 2026-09-01 2026-12-20
-java cli/StudyPlannerCli.java materials COURSE_ID
+```
+
+Use your configured username, for example `admin` if that is your account. The CLI
+does **not** read `backend/config.local.properties`. Enter the same password when
+prompted; it is hidden while typing. A `STUDY_PASSWORD` environment variable bypasses
+the prompt. Clear an old value if the CLI keeps using the wrong password:
+
+```powershell
+Remove-Item Env:STUDY_PASSWORD -ErrorAction SilentlyContinue
+```
+
+For automation, set a password for this terminal without typing it into command history:
+
+```powershell
+$cliPassword=Read-Host 'Backend password' -AsSecureString
+$env:STUDY_PASSWORD=[System.Net.NetworkCredential]::new('', $cliPassword).Password
+java cli/StudyPlannerCli.java list
+Remove-Item Env:STUDY_PASSWORD
+```
+
+Create a course with dates based on today, then list it:
+
+```powershell
+$courseStart=(Get-Date).ToString('yyyy-MM-dd')
+$courseEnd=(Get-Date).AddDays(90).ToString('yyyy-MM-dd')
+java cli/StudyPlannerCli.java create "Software Design" "Design patterns and UML" $courseStart $courseEnd
+java cli/StudyPlannerCli.java list
+```
+
+Commands print JSON. Copy the returned `courseId` and replace `COURSE_ID` below
+with that UUID, **not the course name**. Other uppercase placeholders also need
+actual IDs from previous results; do not type them literally.
+
+```powershell
 java cli/StudyPlannerCli.java upload COURSE_ID documentation/samples/f02-notes.txt
+java cli/StudyPlannerCli.java materials COURSE_ID
 java cli/StudyPlannerCli.java content COURSE_ID MATERIAL_ID
 java cli/StudyPlannerCli.java summarize COURSE_ID MATERIAL_ID
 java cli/StudyPlannerCli.java summary COURSE_ID MATERIAL_ID
-java cli/StudyPlannerCli.java regenerate-summary COURSE_ID MATERIAL_ID
 ```
 
-The CLI prompts securely for the password in an interactive terminal. Set
-`STUDY_USERNAME` for a username other than `student`. Automation can supply
-`STUDY_PASSWORD` through its environment. `BACKEND_URL` overrides the API address.
-Do not put passwords in CLI arguments or committed scripts. API failures print an
-error and exit with code 1. CLI and GUI use the same validation, ownership, and storage.
+Keep file paths containing spaces in quotes. Original file downloads use the GUI.
+Run each command on one line, without a trailing `\`.
 
-## Local configuration and verification
+## Environment variables instead of the backend file
 
-`backend/config.local.properties.example` contains placeholders only. Its local
-copy and all `.env*` files (except `.env.example`) are ignored by Git. Maven and
-Spring Boot do not automatically load `.env.local`. F01/F02 do not need a model;
-F03/F04 use your configured local Ollama model. Backend-only environment overrides
-are `LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, and `LLM_TOKEN_LIMIT_FIELD`.
+The local file in step 2 is the recommended setup. To use environment variables
+instead, run this from `backend/` after setting Java. You do not need to copy the
+example file for this method:
 
 ```powershell
-cd backend
-.\mvnw.cmd clean verify
-# In another terminal, from frontend/:
-.\mvnw.cmd package -Pproduction
+$env:STUDY_AUTH_USERNAME='student'
+$backendPassword=Read-Host 'Choose the backend password' -AsSecureString
+$env:STUDY_AUTH_PASSWORD=[System.Net.NetworkCredential]::new('', $backendPassword).Password
+$env:STUDY_AI_BASE_URL='http://localhost:11434/v1'
+$env:STUDY_AI_MODEL='qwen2.5:1.5b'
+$env:STUDY_AI_API_KEY=''
+$env:STUDY_AI_TOKEN_LIMIT_FIELD='max_tokens'
+$env:BACKEND_PORT='8081'
+.\mvnw.cmd spring-boot:run
 ```
 
-The living [Stage 2 report (PDF)](documentation/reports/stage2-report.pdf) and its
-[editable source](documentation/reports/stage2-report.html) track F01–F06 and UC-11,
-remaining requirements, architecture changes, verification, and demonstration work.
+These names map directly to Spring settings and also override matching values in
+an existing local file. They last for this terminal only; repeat them in a new
+terminal for environment-only setup. Configure the CLI's separate `STUDY_USERNAME`
+and optional `STUDY_PASSWORD` in its own terminal as described in step 5.
 
-For optional end-to-end verification on Windows, build both packages above, then
-run from the repository root with Node.js, Chrome, and `JAVA_HOME` configured:
+| Variable | Used by | Meaning / default |
+|---|---|---|
+| `JAVA_HOME` | Maven and CLI setup | Installed JDK folder; add its `bin` to `Path` |
+| `BACKEND_PORT` | Backend | API port; `8081` |
+| `PORT` | Frontend | Browser app port; `8080` |
+| `BACKEND_URL` | Frontend and CLI | Backend address; `http://localhost:8081` |
+| `STUDY_AUTH_USERNAME` | Backend | Override `study.auth.username` |
+| `STUDY_AUTH_PASSWORD` | Backend | Override `study.auth.password`; required |
+| `STUDY_AI_BASE_URL` | Backend | Override `study.ai.base-url`; local Ollama uses `http://localhost:11434/v1` |
+| `STUDY_AI_MODEL` | Backend | Override `study.ai.model`; must match an installed model |
+| `STUDY_AI_API_KEY` | Backend | Override `study.ai.api-key`; empty for local Ollama |
+| `STUDY_AI_TOKEN_LIMIT_FIELD` | Backend | Override `study.ai.token-limit-field`; `max_tokens` for Ollama |
+| `STUDY_DB_URL` | Backend | Database URL; `jdbc:h2:file:./data/study-planner` |
+| `STUDY_USERNAME` | CLI; backend fallback | CLI username; `student` |
+| `STUDY_PASSWORD` | CLI; backend fallback | CLI password; absent means an interactive password prompt |
 
-```powershell
-npm.cmd install --prefix frontend/target/browser-tools --no-package-lock --no-audit --no-fund playwright-core
-.\scripts\verify-f01.ps1
-# Include course navigation, upload, preview, and material persistence checks:
-.\scripts\verify-f01.ps1 -IncludeF02
-# Add F03 protocol/UI checks using a scripted test provider (not a real model):
-.\scripts\verify-f01.ps1 -IncludeF03
-# Use the actual running local Ollama model and a safe sample document:
-.\scripts\verify-f03-live.ps1
-```
+The backend also supports `STUDY_USERNAME`/`STUDY_PASSWORD` and the aliases
+`LLM_BASE_URL`, `LLM_MODEL`, `LLM_API_KEY`, and `LLM_TOKEN_LIMIT_FIELD` through
+`application.properties`. Explicit values in `config.local.properties` take priority
+over those aliases. Use the direct `STUDY_AUTH_*` and `STUDY_AI_*` names above when
+environment settings need to override the local file.
 
-This uses temporary random credentials, a separate file database under `backend/target/`,
-and ports 8090/8091. It checks GUI, CLI, API failures, and persistence after restart,
-then stops its own servers. `CHROME_PATH` overrides the browser executable location.
-The temporary browser dependency is not part of either application's runtime.
-F03 fixture checks also use port 8092. The fixture is confined to `scripts/fixtures/`
-and is never a production fallback. They test integration, not live model quality.
+**`.env` and `.env.local` are not loaded automatically.** Putting settings in them
+does not configure the Maven/Java commands. Use the supported properties file or
+actual shell environment variables. Do not put passwords or real API keys in scripts
+committed to Git. The local properties file, database, and `.env*` files are ignored;
+the committed example configuration contains placeholders only.
 
-## F04 — Concept extraction
+## Using the features
 
-In an open course, choose **Extract Concepts** under a learning material. The list
-shows important concepts, explanations, and exact supporting source quotations.
-**View saved concepts** reopens the saved set; **Regenerate concepts** explicitly
-replaces it after successful generation. Failed regeneration preserves the old set.
-The agent extracts source sections and consolidates longer documents, using the
-same local Ollama configuration as F03. It accepts 40–32,000 characters and returns
-up to 10 concepts. Concept names may paraphrase the material; quotations are resolved from source-excerpt IDs. Normalized duplicate names are merged; semantic duplicates and
-inaccurate explanations can still occur, so review the source.
+| Feature | Browser workflow |
+|---|---|
+| F01 Courses | Dashboard → Create course |
+| F02 Materials | Open course → Upload learning materials / View text / Download original |
+| F03 Summaries | Material → Summarize document / View saved summary / Regenerate summary |
+| F04 Concepts | Material → Extract Concepts / View saved concepts / Regenerate concepts |
+| F05 Questions | Course chat → Send question; expand source quotations |
+| F06 Plans and UC-11 profile | Study plan and availability → save profile, then generate plan |
+| F07 Flashcards | Generate → Show answer → Previous/Next card; reopen Saved decks |
+| F08 Quizzes | Generate → Start quiz → Save quiz draft; resume a saved attempt |
+| F09 Grading | Answer every question → Submit quiz for grading; reopen saved results |
+| F10 Calendar | Dashboard → Calendar → views, manual events, saved-quiz scheduling |
+
+More CLI examples, from the project root:
 
 ```powershell
 java cli/StudyPlannerCli.java extract-concepts COURSE_ID MATERIAL_ID
 java cli/StudyPlannerCli.java concepts COURSE_ID MATERIAL_ID
 java cli/StudyPlannerCli.java regenerate-concepts COURSE_ID MATERIAL_ID
-# Scripted integration checks, including F01–F03 regression:
-.\scripts\verify-f01.ps1 -IncludeF04
-# Real Ollama verification with safe samples, including multi-section extraction:
-.\scripts\verify-f03-live.ps1 -IncludeF04
-```
-
-Extraction targets one uploaded document (or a section uploaded as its own file).
-It does not add course-section management or whole-course extraction. See the
-[F04 UML and sequence](documentation/diagrams/stage2-f04.md) for the implemented flow.
-## F05 — Questions about course materials
-
-Open a course and use **Course chat**. Enter a question and click **Send question**.
-Answers use excerpts retrieved from that course's uploaded text. Expand a source
-to read its quotation or select **View source text** to inspect the document.
-**Refresh chat** reloads saved exchanges; **Load older messages** loads history
-before the displayed page. Failed requests preserve your input and saved messages.
-You can also ask "Tell me about this course" for an overview based on a selection of uploaded passages. Specific questions with no matching passages are declined without a model call. The model can also decline when matching excerpts do not answer the question.
-
-```powershell
-java cli/StudyPlannerCli.java ask COURSE_ID "How does active transport differ from diffusion?"
+java cli/StudyPlannerCli.java regenerate-summary COURSE_ID MATERIAL_ID
+java cli/StudyPlannerCli.java ask COURSE_ID "What are the main concepts in these notes?"
 java cli/StudyPlannerCli.java history COURSE_ID
-java cli/StudyPlannerCli.java history COURSE_ID BEFORE_SEQUENCE
-.\scripts\verify-f01.ps1 -IncludeF05
-.\scripts\verify-f05-live.ps1
-```
-
-F05 uses the existing backend Ollama configuration. Questions allow 1000 characters;
-chat searches up to 50 files and 1,000,000 extracted characters per course. It sends up to
-six matching passages and short excerpts from two recent exchanges to the model. Word-based
-retrieval can miss synonyms or relevant information; include topic names in follow-ups.
-Source quotations identify the supplied text but do not guarantee factual accuracy.
-See [F05 classes and sequence](documentation/diagrams/stage2-f05.md).
-Chat answers that stop at an introduction or empty list item get one correction attempt before saving. To verify the reported assignment-PDF question with real Ollama, run scripts/verify-f05-completeness.ps1.
-
-## F06 — Personalized study plans
-
-Open a course and expand **Study plan and availability**:
-
-1. Save your **study profile**: weekly study minutes, time zone, preferences, habits,
-   and weekly availability windows. This profile is shared across your courses.
-2. Add any **BUSY**, **EXAM**, or **QUIZ** events. GUI event times use your saved
-   profile's time zone. The API/CLI accept UTC timestamps.
-3. Choose the plan dates, session duration, and number of sessions. Optionally enter
-   previous assessment results or topics you find difficult, then click **Generate study plan**.
-4. Open **Saved study plan** to see priorities, scheduled sessions, activities, and sources.
-
-The AI chooses topics and activities; Java schedules the times. Sessions avoid all
-your stored events, share one weekly budget across courses, and finish before the
-first upcoming quiz/exam in the chosen period. Past exams are not deadlines for new
-sessions. Regeneration replaces this course's old study events through the Observer
-pattern. Failed generation keeps the previous plan and calendar. Profile/calendar
-changes take effect on the next generation. Saved data remains readable with Ollama offline.
-
-```powershell
 java cli/StudyPlannerCli.java save-profile documentation/samples/study-profile.json
 java cli/StudyPlannerCli.java profile
-# Edit the sample plan dates to fit your course and be today or later:
 java cli/StudyPlannerCli.java generate-plan COURSE_ID documentation/samples/study-plan-request.json
 java cli/StudyPlannerCli.java plan COURSE_ID
-# Edit the sample event timestamp/title before adding it:
-java cli/StudyPlannerCli.java add-event COURSE_ID documentation/samples/study-busy-event.json
-java cli/StudyPlannerCli.java events COURSE_ID 2026-11-09T00:00:00Z 2026-11-23T00:00:00Z
-java cli/StudyPlannerCli.java remove-event COURSE_ID EVENT_ID
-.\scripts\verify-f01.ps1 -IncludeF06
-.\scripts\verify-f06-live.ps1
-```
-
-Limits: 1–30 sessions, 15–180 minutes each in 15-minute increments, over 1–56 days
-within the course dates. Weekly availability windows cannot overlap. Plans use up
-to 50 materials / 1,000,000 extracted characters, with six source excerpts and at
-most two model calls. Review AI advice against the source; citations do not prove
-recommendation quality. No additional AI configuration or dependency is needed.
-
-F06 includes UC-11 profile maintenance and the calendar support needed for scheduling.
-F10 supplies the dashboard calendar; F09 feeds saved quiz results into planning;
-manual assessment notes remain available alongside saved quiz grades. See the
-[F06 UML and sequence](documentation/diagrams/stage2-f06.md).
-## Flashcards (F07)
-
-Open a course and expand **Flashcards**. Choose a maximum of 1–20 cards, optionally
-select materials and a topic, then click **Generate flashcards**. Leaving materials
-empty uses all course documents. Select a separately uploaded section to study it.
-The model may return fewer cards when the excerpts support fewer distinct questions.
-
-Click the question or **Show answer** to reveal the answer and source quotations.
-**Previous card** / **Next card** reset the answer to hidden. **Saved decks** reopens
-older results without a model call; generation failures preserve existing decks.
-Answers wrap at phone widths. Review AI answers against their sources.
-
-The flow follows Stage 1 SD04: Course → StudyAssistantFacade → AssessmentAgent →
-AIEngine → StudyResourceFactory → FlashcardDeck. It reuses Facade, Singleton, and
-Simple Factory. See [F07 diagrams and limits](documentation/diagrams/stage2-f07.md).
-
-```powershell
 java cli/StudyPlannerCli.java flashcards COURSE_ID documentation/samples/flashcard-request.json
 java cli/StudyPlannerCli.java decks COURSE_ID
 java cli/StudyPlannerCli.java deck COURSE_ID DECK_ID
-```
-
-Use the existing CLI credentials and BACKEND_URL settings. The sample uses all
-materials with a five-card maximum. `materialIds` accepts uploaded material UUIDs;
-`focus` narrows the topic. Tests: `scripts/verify-f01.ps1 -IncludeF07` uses a scripted
-protocol fixture; `scripts/verify-f07-live.ps1` uses real local Ollama. Both require
-packaged apps and the existing Chrome/Playwright verification setup.
-F07 answers must appear in a cited excerpt (case and repeated whitespace are ignored).
-The AI writes the question and selects the answer; unsupported cards are skipped after repair; only validated cards are saved. Questions and citation relevance still need review.
-
-F06 topic-diversity update: the planner now checks separate source passages for up to
-12 specific topics, instead of repeating a single short overview. Repeated topics
-receive different practice/review tasks. Instructions must be complete sentences.
-Discovery is bounded to six passages, two calls per passage, and 180 seconds total.
-Restart the backend and generate a new plan to update an existing saved schedule.
-
-F07 count fix: short batches no longer end generation. Each new batch receives unused
-source answers; repeated questions/answers are removed. Generation continues toward
-the maximum until answers are exhausted or two batches add no cards (40 calls /
-180 seconds maximum). A smaller saved deck shows an explanation. Restart both apps
-and generate a new deck to apply this behavior to existing courses.
-
-F07 validation recovery: mixed batches retain only valid cards. Single-fact retries
-skip repeatedly unusable facts. If later model output fails, already validated cards
-can be saved as a smaller new deck with an explanation; old decks remain unchanged.
-No new deck is saved when no cards pass validation. Provider/transport failures still
-show an error rather than inventing cards.
-
-## Quizzes (F08)
-
-Open a course and expand **Quizzes**. Choose 1–20 questions, difficulty, optional
-topics/materials, and short-answer or multiple-choice questions. Empty types default
-to short answer. **Generate quiz** saves a new quiz only when the requested count is
-valid. Insufficient material or failed AI generation leaves earlier quizzes intact.
-
-Choose a saved quiz, click **Start quiz**, answer questions, and **Save quiz draft**
-to resume later from Recent attempts. **Submit quiz for grading** requires all
-answers, freezes that attempt, and reveals the expected answers and source quotes.
-F09 now adds automatic scores, feedback, and weak areas when an attempt is submitted.
-
-```powershell
 java cli/StudyPlannerCli.java generate-quiz COURSE_ID documentation/samples/quiz-request.json
 java cli/StudyPlannerCli.java quizzes COURSE_ID
 java cli/StudyPlannerCli.java quiz COURSE_ID QUIZ_ID
@@ -293,77 +291,113 @@ java cli/StudyPlannerCli.java quiz-attempts COURSE_ID QUIZ_ID
 java cli/StudyPlannerCli.java quiz-attempt COURSE_ID QUIZ_ID ATTEMPT_ID
 java cli/StudyPlannerCli.java save-quiz COURSE_ID QUIZ_ID ATTEMPT_ID RESPONSES_JSON_FILE
 java cli/StudyPlannerCli.java finish-quiz COURSE_ID QUIZ_ID ATTEMPT_ID RESPONSES_JSON_FILE
-```
-
-Responses JSON contains `version` from the latest attempt and `responses`, a map of
-question UUIDs to answer strings. Multiple-choice answers use the exact choice text.
-Saving replaces the full response map. Keep the returned version for the next write;
-stale writes get a conflict. Start another attempt to retry a finished quiz.
-
-The planned flow is Course → StudyAssistantFacade → AssessmentAgent → AIEngine →
-StudyResourceFactory → Quiz. **Facade, Singleton, and Simple Factory** are reused;
-Quiz is the fifth factory product. See [F08 diagrams](documentation/diagrams/stage2-f08.md).
-Tests: `scripts/verify-f01.ps1 -IncludeF08` uses a scripted protocol fixture;
-`scripts/verify-f08-live.ps1` uses real local Ollama. Both need packaged apps and the
-existing Chrome/Playwright test setup. Review generated questions and distractors:
-source-backed answers do not guarantee question relevance or unambiguous choices.
-F08 uses source-based fill-in-the-blank questions for both supported types. The AI
-selects the removed phrase and MCQ distractors; Java constructs the stem from the
-original fact. Restoring the expected phrase must reproduce the source statement.
-This avoids mismatched generated questions/keys. Difficulty guides which phrase
-is removed; semantic difficulty and distractor ambiguity still need review.
-
-## Automatic quiz grading (F09)
-
-In **Quizzes**, answer every question and click **Submit quiz for grading**. Results
-show points, percentage, per-question feedback, weak areas, expected answers, and
-source quotations. Choice questions are graded from the saved key. Exact short
-answers receive credit without AI; other short answers are evaluated by Ollama using
-the source, key, and rubric. AI can award full, half, or zero credit for each question.
-
-If grading fails, the attempt stays editable and your form answers remain available:
-save a draft or retry. A successful submission saves the finished attempt and grade
-atomically. Reopening results does not call the model again. Older finished F08
-attempts offer **Grade saved attempt**. To try different answers, start a new attempt.
-
-`finish-quiz` now grades automatically. View a saved result with `quiz-attempt`, or
-use `grade-quiz COURSE_ID QUIZ_ID ATTEMPT_ID` for an older finished attempt. The
-latest graded attempts' weak areas guide your next generated study plan; existing
-plans stay unchanged until regenerated. Review AI-assisted marks against the sources.
-
-F09 follows Quiz → QuizGradingService → GradingStrategy → deterministic/AI strategy
-→ GradeResult, with the singleton AIEngine used when needed. Strategy is the fifth
-planned design pattern. See [F09 diagrams](documentation/diagrams/stage2-f09.md).
-Verification: `scripts/verify-f01.ps1 -IncludeF09` uses a scripted test provider;
-`scripts/verify-f09-live.ps1` uses real local Ollama with a controlled biology quiz.
-
-## Calendar (F10)
-
-From **My courses**, click **Calendar**. Choose Month, Week, or Agenda; navigate
-periods, select a date, or filter by course. Course start/end markers, saved study
-sessions, and academic/busy events appear together.
-
-Expand **Add or schedule an event**, choose a course, type, title, and start/end.
-Types: BUSY, EXAM, QUIZ, ASSIGNMENT, DEADLINE. For QUIZ, optionally select a saved
-quiz; saving it again reschedules its one event. **Unschedule quiz** keeps the quiz
-and removes its date. Manual events offer **Remove event**. Course dates and study
-sessions are managed by their source; regenerate a plan to replace sessions.
-
-Times use your study-profile zone, or UTC before a profile exists. Events must fit
-course dates and last 1 second to 7 days. Academic/busy conflicts are rejected.
-A new commitment may overlap an old study session: the calendar flags it until
-the affected plan is regenerated. Course markers do not block time. AI chooses
-study topics through F06; calendar management uses no model calls.
-
-CLI examples:
-
-```powershell
-java cli/StudyPlannerCli.java calendar 2026-11-01T00:00:00Z 2026-12-01T00:00:00Z
+java cli/StudyPlannerCli.java grade-quiz COURSE_ID QUIZ_ID ATTEMPT_ID
+java cli/StudyPlannerCli.java calendar FROM_INSTANT TO_INSTANT
 java cli/StudyPlannerCli.java calendar-add documentation/samples/calendar-event.json
 java cli/StudyPlannerCli.java calendar-remove EVENT_ID
 ```
 
-Replace the sample course ID and dates before use. Optional `quizId` schedules a
-saved quiz belonging to that course. See [F10 diagrams](documentation/diagrams/stage2-f10.md).
-Verification: `scripts/verify-f01.ps1 -IncludeF10`.
-Real Ollama planning-to-calendar check: `scripts/verify-f06-live.ps1 -IncludeF10`.
+Before using sample JSON, replace placeholder IDs and adjust dates to your course.
+A study plan must start **today or later**, fit inside the course's dates, and fit
+saved availability. Calendar timestamps use ISO instants such as
+`2026-11-20T15:00:00Z`. The GUI displays times in the profile's time zone. Empty
+material lists use all course materials. Input files must already exist.
+
+`start-quiz` creates an empty attempt; it does not complete it. An answers file uses
+the current attempt `version` and actual question IDs:
+
+```json
+{
+  "version": 0,
+  "responses": {
+    "REPLACE_WITH_QUESTION_UUID": "Your answer"
+  }
+}
+```
+
+Include every question when finishing. For multiple choice, copy a listed option
+exactly. Draft saves return a new version; use it for the next save/submission.
+Finished attempts are read-only; start another attempt to retry. Failed grading
+keeps saved drafts and leaves the attempt editable.
+
+For limits, API routes, and detailed feature behavior, see the
+[backend README](backend/README.md) and [frontend README](frontend/README.md).
+Quotations identify sources but do not guarantee accurate AI explanations or grades.
+
+## Build and verification
+
+These checks are separate from the startup commands:
+
+```powershell
+# From the project root:
+cd backend
+.\mvnw.cmd clean verify
+cd ..\frontend
+.\mvnw.cmd package -Pproduction
+cd ..
+```
+
+After building, you may run the JARs instead of the Maven development commands:
+
+```powershell
+# Terminal 1, from backend/, with its configuration set:
+java -jar target/backend-0.0.1-SNAPSHOT.jar
+# Terminal 2, from frontend/, with BACKEND_URL set:
+java -jar target/frontend-0.0.1-SNAPSHOT.jar
+```
+
+Use either Maven or the JAR for each app, not both on the same ports/database.
+Stop a foreground server with **Ctrl+C** in its terminal. A forced stop can appear
+as a Maven failure even if compilation succeeded.
+
+Optional browser/CLI checks need Node.js, Chrome, and both built JARs. From the root:
+
+```powershell
+npm.cmd install --prefix frontend/target/browser-tools --no-package-lock --no-audit --no-fund playwright-core
+.\scripts\verify-f01.ps1 -IncludeF10
+# Real Ollama checks; download/start the model first:
+.\scripts\verify-f03-live.ps1 -IncludeF04
+.\scripts\verify-f06-live.ps1 -IncludeF10
+```
+
+The main script uses a test-only AI provider and checks integration, not model
+quality. It creates isolated data under `backend/target/` and uses ports **8090–8092**.
+The live scripts use real Ollama with separate test data. Scripts stop only their
+own servers. `CHROME_PATH` overrides the browser executable path. Browser test
+packages are optional; they are not needed to run the app.
+
+If PowerShell blocks these repository scripts with “running scripts is disabled,”
+run the script in a separate process with a temporary policy override:
+
+```powershell
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\verify-f01.ps1 -IncludeF10
+```
+
+This applies only to that process and does not change your saved execution policy.
+
+## Troubleshooting
+
+| Problem | What to check |
+|---|---|
+| Java missing or wrong version | Set `JAVA_HOME` and prepend its `bin` to `Path` in that terminal; check `java -version` and `javac -version`. |
+| Missing-password startup error | Set your password in the backend local file or `STUDY_AUTH_PASSWORD`; replace the example placeholder. |
+| Sign-in or CLI authentication fails | Match the backend account. CLI defaults to `student`; set `STUDY_USERNAME` and clear an old `STUDY_PASSWORD`. |
+| Database already in use / file locked | Stop the other backend. Do not delete the database to fix a lock. |
+| Port already in use | Stop the existing server, or change `PORT` / `BACKEND_PORT` and update `BACKEND_URL` to match. |
+| Frontend cannot reach backend | Check `/actuator/health`, the backend terminal, and `BACKEND_URL`. |
+| AI unavailable | Check `ollama list`, `/api/tags`, the model name, and the backend's `/v1` base URL. |
+| `Request failed: some-file.json` | Check that the file exists; run from the project root or use a full path. Try `Test-Path .\some-file.json`. |
+| Invalid UUID | Use an actual returned ID, not a course or material name. |
+| Plan dates rejected | Update the JSON dates to today or later and inside the course's dates. |
+| Upload rejected | Use readable PDF/DOCX/UTF-8 TXT files, up to 10 MiB each and 10 per request. Scans need external OCR. |
+| AI output rejected or timed out | Check the material and model settings; retry with fewer questions/cards or a smaller source selection. Existing saved results are kept. |
+
+## Project documentation
+
+- [Stage 2 implementation report](<documentation/reports/EECS 3311 Course Project - Stage 2.pdf>)
+- [Updated diagrams](documentation/diagrams/stage2/README.md)
+- [Sample materials and request files](documentation/samples/)
+
+For macOS/Linux, use `sh mvnw` in each app folder instead of `.\mvnw.cmd` and your
+shell's `export NAME=value` syntax instead of `$env:`. The command blocks above
+are PowerShell examples.

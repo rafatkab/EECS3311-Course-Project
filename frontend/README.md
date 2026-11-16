@@ -1,11 +1,16 @@
 # Vaadin Flow frontend
 
-Java 17, Vaadin 24.10.7 (the last free Vaadin 24 release), Spring Boot, and Maven. The UI is implemented in Java under
+Java 17, Vaadin 24.10.7, Spring Boot, and Maven. The UI is implemented in Java under
 `src/main/java/com/eecs3311/views`.
+
+For first-time setup, follow the [main setup guide](../README.md), including setting
+`JAVA_HOME` and `Path` in each terminal and starting the backend first.
 
 From this directory, with JDK 17+ installed and `JAVA_HOME` set:
 
 ```powershell
+$env:PORT='8080'
+$env:BACKEND_URL='http://localhost:8081'
 .\mvnw.cmd spring-boot:run
 ```
 
@@ -15,6 +20,9 @@ the username/password configured on the backend. Click **Create course**, fill a
 four fields, and submit. The saved course appears on the dashboard. **Refresh**
 reloads saved courses. Reloading the browser requires signing in again; courses persist.
 Set `BACKEND_URL` if the backend is not at `http://localhost:8081`.
+These variables apply to the current terminal. Restart the frontend after changing
+them. The frontend needs no separate credentials file; sign in with the backend's
+configured account. `.env.local` is not loaded automatically.
 On macOS/Linux, use `sh mvnw spring-boot:run`.
 
 Build a production JAR:
