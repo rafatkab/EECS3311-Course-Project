@@ -16,8 +16,10 @@ public class PlanningService {
     private final StudyAssistantFacade assistant;
     private final StudyScheduler scheduler;
     private final PlanPersistence persistence;
+    private final CalendarService calendarService;
     public PlanningService(PlanningRepository repository, PlanningLock lock, CourseService courses, MaterialRepository materials,
-            StudyAssistantFacade assistant, StudyScheduler scheduler, PlanPersistence persistence) {
+            StudyAssistantFacade assistant, StudyScheduler scheduler, PlanPersistence persistence, CalendarService calendarService) {
+        this.calendarService = calendarService;
         this.repository = repository; this.lock = lock; this.courses = courses; this.materials = materials; this.assistant = assistant; this.scheduler = scheduler; this.persistence = persistence;
     }
     public record State(StudyProfile profile, StudyPlan plan, List<CalendarEvent> events) { }
@@ -26,7 +28,7 @@ public class PlanningService {
         var course = courses.getCourse(username, courseId);
         Instant now = Instant.now();
         return new State(repository.profile(course.ownerId()).orElse(null), repository.plan(course.ownerId(), courseId).orElse(null),
-                repository.events(course.ownerId(), now.minusSeconds(7 * 86400L), now.plusSeconds(366 * 86400L)));
+                repository.events(course.ownerId(), now.minusSeconds(7 * 86400L), now.plusSeconds(366 * 86400L)).stream().filter(e -> !e.dateMarker()).toList());
     }
     public StudyProfile profile(String username) { return repository.profile(User.authenticated(username).userId()).orElse(null); }
     public StudyProfile saveProfile(String username, StudyProfile input) {
@@ -63,23 +65,10 @@ public class PlanningService {
     }
     public record EventInput(String type, String title, Instant startTime, Instant endTime) { }
     public CalendarEvent addEvent(String username, UUID courseId, EventInput input) {
-        var course = courses.getCourse(username, courseId);
-        return lock.run(course.ownerId(), () -> {
-            String title = input.title() == null ? "" : input.title().strip();
-            if (!Set.of("BUSY", "EXAM", "QUIZ").contains(input.type() == null ? "" : input.type()) || title.isEmpty() || title.length() > 120
-                    || input.startTime() == null || input.endTime() == null || !input.endTime().isAfter(input.startTime())
-                    || Duration.between(input.startTime(), input.endTime()).compareTo(Duration.ofDays(7)) > 0)
-                throw new AiFailure(400, "Choose BUSY, EXAM, or QUIZ, a title up to 120 characters, and an event lasting between 1 second and 7 days.");
-            var event = new CalendarEvent(UUID.randomUUID(), course.ownerId(), courseId, null, input.type(), title, input.startTime(), input.endTime());
-            new Calendar(course.ownerId(), repository).addEvent(event); return event;
-        });
+        return calendarService.add(username, new CalendarService.Input(courseId,input.type(),input.title(),input.startTime(),input.endTime(),null));
     }
     public void removeEvent(String username, UUID courseId, UUID eventId) {
-        var course = courses.getCourse(username, courseId);
-        lock.run(course.ownerId(), () -> {
-            if (!new Calendar(course.ownerId(), repository).removeEvent(courseId, eventId)) throw new AiFailure(404, "No manual event found for this course. Generated sessions are replaced by regenerating the plan.");
-            return null;
-        });
+        calendarService.removeForCourse(username,courseId,eventId);
     }
     public List<CalendarEvent> events(String username, UUID courseId, Instant from, Instant to) {
         var course = courses.getCourse(username, courseId);

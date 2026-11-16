@@ -58,6 +58,9 @@ public class StudyPlannerCli {
             System.out.println("       java cli/StudyPlannerCli.java events COURSE_ID FROM_INSTANT TO_INSTANT");
             System.out.println("       java cli/StudyPlannerCli.java add-event COURSE_ID EVENT_JSON_FILE");
             System.out.println("       java cli/StudyPlannerCli.java remove-event COURSE_ID EVENT_ID");
+            System.out.println("       java cli/StudyPlannerCli.java calendar FROM_INSTANT TO_INSTANT [COURSE_ID]");
+            System.out.println("       java cli/StudyPlannerCli.java calendar-add EVENT_JSON_FILE");
+            System.out.println("       java cli/StudyPlannerCli.java calendar-remove EVENT_ID");
             System.out.println("       java cli/StudyPlannerCli.java ask COURSE_ID \"QUESTION\"");
             System.out.println("       java cli/StudyPlannerCli.java history COURSE_ID [BEFORE_SEQUENCE]");
             System.out.println("If STUDY_PASSWORD is unset, an interactive console securely prompts for it.");
@@ -75,6 +78,8 @@ public class StudyPlannerCli {
             case "save-profile", "plan" -> args.length == 2;
             case "generate-plan", "add-event", "remove-event" -> args.length == 3;
             case "events" -> args.length == 4;
+            case "calendar" -> args.length == 3 || args.length == 4;
+            case "calendar-add", "calendar-remove" -> args.length == 2;
             case "create" -> args.length == 5;
             case "materials" -> args.length == 2;
             case "ask" -> args.length == 3;
@@ -119,6 +124,9 @@ public class StudyPlannerCli {
                         .header("Content-Type", "application/json").POST(HttpRequest.BodyPublishers.ofByteArray(bytes));
             }
             var result = client.send(flashcards.build(), HttpResponse.BodyHandlers.ofString()); check(result); System.out.println(result.body()); return;
+        }
+        if (java.util.Set.of("calendar", "calendar-add", "calendar-remove").contains(args[0])) {
+            calendar(client,base,authorization,args); return;
         }
         if (java.util.Set.of("profile", "save-profile", "plan", "generate-plan", "events", "add-event", "remove-event").contains(args[0])) {
             planning(client, base, authorization, args); return;
@@ -234,6 +242,26 @@ public class StudyPlannerCli {
         }
         var response = client.send(builder.method(method, body == null ? HttpRequest.BodyPublishers.noBody() : HttpRequest.BodyPublishers.ofString(body)).build(), HttpResponse.BodyHandlers.ofString());
         check(response); System.out.println(response.body());
+    }
+    private static void calendar(HttpClient client,String base,String authorization,String[] args) throws Exception {
+        String method="GET",url=base+"/api/calendar";byte[] body=null;
+        if(args[0].equals("calendar")) {
+            url+="?from="+java.net.URLEncoder.encode(java.time.Instant.parse(args[1]).toString(),StandardCharsets.UTF_8)
+                    +"&to="+java.net.URLEncoder.encode(java.time.Instant.parse(args[2]).toString(),StandardCharsets.UTF_8)
+                    +(args.length==4?"&course="+UUID.fromString(args[3]):"");
+        } else if(args[0].equals("calendar-remove")) {url+="/events/"+UUID.fromString(args[1]);method="DELETE";}
+        else {
+            url+="/events";method="POST";
+            try(var input=Files.newInputStream(Path.of(args[1]))) {body=input.readNBytes(65537);}
+            if(body.length>65536) throw new IllegalArgumentException("Calendar request files must be 64 KiB or smaller.");
+        }
+        var builder=request(url,authorization);
+        if(!method.equals("GET")) {
+            var csrf=client.send(request(base+"/api/csrf",authorization).GET().build(),HttpResponse.BodyHandlers.ofString());check(csrf);
+            builder.header("X-CSRF-TOKEN",csrf.headers().firstValue("X-CSRF-TOKEN").orElseThrow()).header("Content-Type","application/json");
+        }
+        var result=client.send(builder.method(method,body==null?HttpRequest.BodyPublishers.noBody():HttpRequest.BodyPublishers.ofByteArray(body)).build(),HttpResponse.BodyHandlers.ofString());
+        check(result);System.out.println(result.body());
     }
     private static void check(HttpResponse<String> response) {
         if (response.statusCode() == 401) throw new IllegalArgumentException("Authentication failed. Check your username/password.");

@@ -99,7 +99,7 @@ optimistic versions prevent silent overwrites from another window. A finish requ
 all answers, freezes that attempt, and exposes its answer key and quotations. Ordinary
 quiz/start/draft responses omit the key. Every operation checks ownership; writes need
 CSRF. F09 now adds scoring, feedback, Strategy, and Quiz.submitQuiz grading orchestration;
-see stage2-f09.md. Quiz calendar dates remain F10.
+see stage2-f09.md. F10 now adds explicit saved-quiz scheduling through the dashboard calendar.
 
 F08 uses source-based fill-in-the-blank questions for both supported types. The AI
 selects the removed phrase and MCQ distractors; Java constructs the stem from the

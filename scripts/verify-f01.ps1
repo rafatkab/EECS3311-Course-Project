@@ -1,6 +1,7 @@
 # Run from the repository root after backend verify and frontend production package.
 # Requires Java 17, Node, Chrome and the temporary playwright-core installation.
-param([switch] $IncludeF02, [switch] $IncludeF03, [switch] $IncludeF04, [switch] $IncludeF05, [switch] $IncludeF06, [switch] $IncludeF07, [switch] $IncludeF08, [switch] $IncludeF09)
+param([switch] $IncludeF02, [switch] $IncludeF03, [switch] $IncludeF04, [switch] $IncludeF05, [switch] $IncludeF06, [switch] $IncludeF07, [switch] $IncludeF08, [switch] $IncludeF09, [switch] $IncludeF10)
+if ($IncludeF10) { $IncludeF09 = $true }
 if ($IncludeF09) { $IncludeF08 = $true }
 if ($IncludeF08) { $IncludeF07 = $true }
 if ($IncludeF07) { $IncludeF06 = $true }
@@ -155,6 +156,18 @@ try {
                 if ($LASTEXITCODE -ne 0) { throw 'F09 browser verification failed.' }
             }
         }
+        if ($IncludeF10) {
+            $calendarRequest = Join-Path $runPath 'calendar-event.json'
+            [IO.File]::WriteAllText($calendarRequest,(@{courseId=$courseIdentifier;type='DEADLINE';title='CLI calendar deadline';startTime='2026-12-14T15:00:00Z';endTime='2026-12-14T16:00:00Z'} | ConvertTo-Json))
+            $calendarEvent = (& $javaPath cli/StudyPlannerCli.java calendar-add $calendarRequest | Out-String) | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not $calendarEvent.eventId) { throw 'F10 CLI event creation failed.' }
+            & $javaPath cli/StudyPlannerCli.java calendar-remove $calendarEvent.eventId | Out-Null
+            if ($LASTEXITCODE -ne 0) { throw 'F10 CLI event removal failed.' }
+            $calendarEvent = (& $javaPath cli/StudyPlannerCli.java calendar-add $calendarRequest | Out-String) | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0) { throw 'F10 CLI event re-creation failed.' }
+            node scripts/verify-f10-browser.mjs
+            if ($LASTEXITCODE -ne 0) { throw 'F10 browser verification failed.' }
+        }
         Stop-Process -Id $backendProcess.Id
         $backendProcess.WaitForExit()
         node scripts/verify-f01-browser.mjs --offline
@@ -164,6 +177,12 @@ try {
         $persisted = (& $javaPath cli/StudyPlannerCli.java list | Out-String) | ConvertFrom-Json
         if ($LASTEXITCODE -ne 0 -or $persisted.Count -ne 2) { throw 'File persistence restart check failed.' }
         Write-Output 'PASS: both GUI and CLI courses survived a real backend restart.'
+        if ($IncludeF10) {
+            $calendarState = (& $javaPath cli/StudyPlannerCli.java calendar '2026-09-01T00:00:00Z' '2026-12-31T00:00:00Z' | Out-String) | ConvertFrom-Json
+            if ($LASTEXITCODE -ne 0 -or -not ($calendarState.events | Where-Object { $_.eventId -eq $calendarEvent.eventId })) { throw 'F10 calendar restart persistence failed.' }
+            if (@($calendarState.events | Where-Object {$_.sourceKind -eq 'QUIZ'}).Count -ne 1) { throw 'F10 scheduled quiz restart persistence failed.' }
+            Write-Output 'PASS: F10 CLI calendar, manual deadlines and linked quiz schedules persist after restart.'
+        }
         if ($IncludeF02) {
             $savedMaterials = (& $javaPath cli/StudyPlannerCli.java materials $courseIdentifier | Out-String) | ConvertFrom-Json
             if ($LASTEXITCODE -ne 0 -or $savedMaterials.Count -ne 3) { throw 'Material restart persistence failed.' }

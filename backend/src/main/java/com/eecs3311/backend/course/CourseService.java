@@ -10,14 +10,24 @@ import java.util.UUID;
 @Service
 public class CourseService {
     private final CourseRepository repository;
+    private final com.eecs3311.backend.planning.PlanningRepository planning;
+    private final com.eecs3311.backend.planning.PlanningLock lock;
 
-    public CourseService(CourseRepository repository) { this.repository = repository; }
+    public CourseService(CourseRepository repository, com.eecs3311.backend.planning.PlanningRepository planning, com.eecs3311.backend.planning.PlanningLock lock) {
+        this.repository = repository; this.planning=planning; this.lock=lock;
+    }
 
     @Transactional
     public Course createCourse(String username, CreateCourseRequest request) {
         Course course = User.authenticated(username).createCourse(
                 request.name(), request.description(), request.startDate(), request.endDate());
-        return repository.save(course);
+        return lock.run(course.ownerId(),()-> {
+            repository.save(course);
+            var calendar=new com.eecs3311.backend.planning.Calendar(course.ownerId(),planning);
+            course.attach(calendar);
+            try { course.notifyObservers(); } finally { course.detach(calendar); }
+            return course;
+        });
     }
 
     public List<Course> viewCourses(String username) {

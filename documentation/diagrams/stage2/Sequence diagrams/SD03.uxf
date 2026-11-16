@@ -1,0 +1,100 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>2030</w>
+      <h>758</h>
+    </coordinates>
+    <panel_attributes>title=SD03 A - Maintain study profile (UC11, deterministic)
+autoTick=true
+obj=Student~s
+obj=StudyPlanningPanel / CLI~ui
+obj=PlanningController~api
+obj=PlanningService~svc
+obj=StudyProfile~profile
+obj=PlanningRepository~repo
+
+s-&gt;ui : Edit weekly minutes, availability, zone, preferences and habits
+ui-&gt;api : saveProfile(input), authenticated PUT + CSRF
+api-&gt;svc : saveProfile(username, new StudyProfile(...))
+svc-&gt;repo : profile(owner), under owner's PlanningLock
+svc-&gt;profile : updateAvailability(...).updatePreferences(...)
+profile-&gt;profile + : Validate windows, minute budget and time zone
+combinedFragment=alt~profile s repo; profile:[Valid profile]
+svc-&gt;repo : saveProfile(updated)
+svc.&gt;ui : Saved StudyProfile via controller
+ui.&gt;s : Show saved values, existing plans stay unchanged
+..=profile; profile:[Invalid input]
+profile.&gt;ui : Error via service / controller, keep form input
+--=profile</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>858</y>
+      <w>3620</w>
+      <h>1892</h>
+    </coordinates>
+    <panel_attributes>title=SD03 B - Generate study plan (F06 / UC06, hybrid)
+autoTick=true
+obj=Student~s
+obj=StudyPlanningPanel / CLI~ui
+obj=PlanningController~api
+obj=PlanningService~svc
+obj=Course~course
+obj=StudyAssistantFacade~facade
+obj=PlanningAgent~agent
+obj=AIEngine / provider~engine
+obj=StudyScheduler~scheduler
+obj=StudyResourceFactory~factory
+obj=PlanPersistence~store
+obj=StudyPlan~plan
+obj=Calendar~cal
+obj=PlanningRepository~repo
+
+s-&gt;ui : Choose course, plan dates, session count and duration
+ui-&gt;api : generate(courseId, PlanRequest), REST + CSRF
+api-&gt;svc : generate(username, courseId, request)
+svc:[Verify ownership, acquire owner lock, require saved profile]
+svc-&gt;repo : profile(owner), read course materials through MaterialRepository
+svc-&gt;cal : planningEvents(profile, request)
+cal-&gt;repo : events(owner, calendar-week range)
+svc-&gt;scheduler : allocate(...) preflight: time budget, deadlines and conflicts
+combinedFragment=alt~planning s repo; svc:[Valid request and enough study time]
+svc-&gt;course : generateStudyResource(profile, calendar, request, materials, assistant)
+course-&gt;facade : generateStudyPlan(...)
+facade-&gt;cal : planningEvents(profile, request)
+facade-&gt;agent : generateStudyPlan(course, profile, request, materials, events)
+agent:[Retrieve source passages and latest saved quiz grades / weak areas]
+agent-&gt;engine : Request topic priorities and study activities, not start times
+engine.&gt;agent : Recommendations, validate citations and completed tasks
+agent.&gt;facade : Validated PlanningAgent.Draft, one repair per output if needed
+facade-&gt;scheduler : allocate(courseId, profile, request, events, now)
+scheduler.&gt;facade : Java-selected conflict-free session starts
+facade-&gt;factory : createResource(StudyPlan, course, draft, profile, request, starts)
+factory-&gt;plan : new StudyPlan with StudySession objects
+plan.&gt;svc : Plan via factory, facade and course
+svc-&gt;store : save(plan, calendar)
+store:[Begin transaction]
+store-&gt;repo : savePlan(plan)
+store-&gt;plan : attach(calendar), notifyObservers()
+plan-&gt;cal : update(plan)
+cal-&gt;repo : replaceStudySessions(owner, plan)
+store-&gt;plan : detach(calendar), also on failure
+store:[Commit plan and sessions together, rollback both on failure]
+store.&gt;ui : Saved plan via service / controller
+ui.&gt;s : Show priorities, sessions and source quotations
+..=planning; svc:[Bad input, no time, invalid output or provider failure]
+svc.&gt;ui : Error, old plan and calendar remain unchanged
+--=planning</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+</diagram>

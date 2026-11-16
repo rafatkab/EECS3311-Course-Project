@@ -1,0 +1,106 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>1930</w>
+      <h>1138</h>
+    </coordinates>
+    <panel_attributes>title=SD06 A - View calendar (F10 / UC10, deterministic)
+autoTick=true
+obj=Student~s
+obj=CalendarPanel / CLI~ui
+obj=CalendarController~api
+obj=CalendarService~svc
+obj=CalendarPersistence~store
+obj=Course~course
+obj=Calendar~cal
+obj=PlanningRepository~repo
+
+s-&gt;ui : Open month / week / agenda, choose range and course filter
+ui-&gt;api : view(from, to, optional course), authenticated GET
+api-&gt;svc : view(username, from, to, course)
+svc:[Validate range and ownership, acquire owner lock]
+svc-&gt;store : snapshot(owner, ownedCourses, from, to)
+store:[Transaction: backfill / refresh course markers without duplicates]
+combinedFragment=loop [Owned courses]~dates store repo
+store-&gt;course : attach(calendar), notifyObservers()
+course-&gt;cal : update(course)
+cal-&gt;repo : replaceCourseDates(course, profile zone or UTC)
+store-&gt;course : detach(calendar)
+--=dates
+store-&gt;cal : viewEvents(from, to)
+cal-&gt;repo : events(owner, from, to)
+repo.&gt;svc : Owned date markers, commitments and sessions via Calendar / persistence
+svc-&gt;svc + : Apply optional course filter
+svc.&gt;ui : State(zoneId, courses, events) via controller
+ui.&gt;s : Show calendar, saved viewing makes no model calls</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>1238</y>
+      <w>1910</w>
+      <h>2242</h>
+    </coordinates>
+    <panel_attributes>title=SD06 B - Add, remove or schedule events (F10 / UC10.1, deterministic)
+autoTick=true
+obj=Student~s
+obj=CalendarPanel / CLI~ui
+obj=CalendarController~api
+obj=CalendarService~svc
+obj=CalendarPersistence~store
+obj=Quiz~quiz
+obj=Calendar~cal
+obj=PlanningRepository / QuizRepository~repo
+
+s-&gt;ui : Add manual event or schedule / reschedule saved quiz
+ui-&gt;api : add(Input), authenticated POST + CSRF
+api-&gt;svc : add(username, input)
+svc:[Check ownership, lock owner, validate type, title, dates, duration and conflicts]
+combinedFragment=alt~add s repo; svc:[Manual academic or busy event]
+svc-&gt;cal : addEvent(new CalendarEvent(...))
+cal-&gt;repo : addEvent(event)
+..=add; svc:[Saved quiz selected]
+svc-&gt;repo : QuizRepository.find(courseId, quizId)
+svc-&gt;store : saveQuiz(quiz, schedule, owner)
+store:[Begin transaction]
+store-&gt;repo : saveQuizSchedule(schedule)
+store-&gt;quiz : schedule(details), attach(calendar), notifyObservers()
+quiz-&gt;cal : update(quiz)
+cal-&gt;repo : replaceQuizEvent(owner, quiz)
+store-&gt;quiz : detach(calendar)
+store:[Commit schedule and event together, rollback both on error]
+--=add
+svc.&gt;ui : Saved event via controller, or validation error
+ui.&gt;s : Refresh calendar, retain form inputs on failure
+s-&gt;ui : Remove event
+ui-&gt;api : remove(eventId), DELETE + CSRF
+api-&gt;svc : remove(username, eventId)
+svc-&gt;repo : Read owned event and verify course ownership
+combinedFragment=alt~remove s repo; svc:[Manual event]
+svc-&gt;cal : removeEvent(courseId, eventId)
+cal-&gt;repo : removeManualEvent(owner, courseId, eventId)
+..=remove; svc:[Linked saved quiz]
+svc-&gt;store : saveQuiz(quiz, null, owner)
+store-&gt;repo : removeQuizSchedule(owner, quizId)
+store-&gt;quiz : schedule(null), attach(calendar), notifyObservers()
+quiz-&gt;cal : update(quiz)
+cal-&gt;repo : replaceQuizEvent(owner, quiz), remove quiz event
+store-&gt;quiz : detach(calendar), commit schedule and event removal together
+..=remove; svc:[Course marker or generated study session]
+svc.&gt;ui : Reject direct removal, explain source-managed event
+--=remove
+ui.&gt;s : Updated calendar, unscheduling keeps the quiz and attempts
+svc:[Markers do not block time. New commitments can overlap old study sessions.]
+svc:[Flag overlaps, regenerate F06 plan to move sessions. No model call here.]</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+</diagram>

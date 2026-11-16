@@ -116,4 +116,4 @@ usage (-1 means unavailable). Failed calls are not included in saved-result usag
 PlanningAgent now reads the latest graded attempt for each of up to five recent
 quizzes in the selected course. Scores and weak areas guide the next generated plan;
 grading does not silently change an existing schedule. Manual assessment notes remain
-available. F10's full calendar view and Course/Quiz schedule subjects remain pending.
+available. F10 now supplies the dashboard calendar and Course/Quiz schedule subjects; see stage2-f10.md.

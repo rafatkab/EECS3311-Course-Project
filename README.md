@@ -68,7 +68,7 @@ not cancel an in-progress backend request; its result can be viewed later.
 The agent summarizes sections, synthesizes longer documents, checks exact source
 quotations, and retries malformed output once. Input must contain 40–32,000
 characters. Quotes are checked, but the summary's factual accuracy still needs
-human review. F04–F10 are not implemented. No hosted API key is needed for local Ollama.
+human review. No hosted API key is needed for local Ollama.
 
 ## Command-line interface (F01–F03)
 
@@ -221,7 +221,7 @@ most two model calls. Review AI advice against the source; citations do not prov
 recommendation quality. No additional AI configuration or dependency is needed.
 
 F06 includes UC-11 profile maintenance and the calendar support needed for scheduling.
-The full F10 calendar interface remains pending; F09 now feeds saved quiz results into planning;
+F10 supplies the dashboard calendar; F09 feeds saved quiz results into planning;
 manual assessment notes remain available alongside saved quiz grades. See the
 [F06 UML and sequence](documentation/diagrams/stage2-f06.md).
 ## Flashcards (F07)
@@ -336,3 +336,34 @@ F09 follows Quiz → QuizGradingService → GradingStrategy → deterministic/AI
 planned design pattern. See [F09 diagrams](documentation/diagrams/stage2-f09.md).
 Verification: `scripts/verify-f01.ps1 -IncludeF09` uses a scripted test provider;
 `scripts/verify-f09-live.ps1` uses real local Ollama with a controlled biology quiz.
+
+## Calendar (F10)
+
+From **My courses**, click **Calendar**. Choose Month, Week, or Agenda; navigate
+periods, select a date, or filter by course. Course start/end markers, saved study
+sessions, and academic/busy events appear together.
+
+Expand **Add or schedule an event**, choose a course, type, title, and start/end.
+Types: BUSY, EXAM, QUIZ, ASSIGNMENT, DEADLINE. For QUIZ, optionally select a saved
+quiz; saving it again reschedules its one event. **Unschedule quiz** keeps the quiz
+and removes its date. Manual events offer **Remove event**. Course dates and study
+sessions are managed by their source; regenerate a plan to replace sessions.
+
+Times use your study-profile zone, or UTC before a profile exists. Events must fit
+course dates and last 1 second to 7 days. Academic/busy conflicts are rejected.
+A new commitment may overlap an old study session: the calendar flags it until
+the affected plan is regenerated. Course markers do not block time. AI chooses
+study topics through F06; calendar management uses no model calls.
+
+CLI examples:
+
+```powershell
+java cli/StudyPlannerCli.java calendar 2026-11-01T00:00:00Z 2026-12-01T00:00:00Z
+java cli/StudyPlannerCli.java calendar-add documentation/samples/calendar-event.json
+java cli/StudyPlannerCli.java calendar-remove EVENT_ID
+```
+
+Replace the sample course ID and dates before use. Optional `quizId` schedules a
+saved quiz belonging to that course. See [F10 diagrams](documentation/diagrams/stage2-f10.md).
+Verification: `scripts/verify-f01.ps1 -IncludeF10`.
+Real Ollama planning-to-calendar check: `scripts/verify-f06-live.ps1 -IncludeF10`.

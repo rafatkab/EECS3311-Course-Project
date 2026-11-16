@@ -1,0 +1,99 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>2950</w>
+      <h>1162</h>
+    </coordinates>
+    <panel_attributes>title=SD01 A - Create course (F01 / UC01, deterministic)
+autoTick=true
+obj=Student~s
+obj=MainView / CLI~ui
+obj=CourseController~api
+obj=CourseService~svc
+obj=User~user
+obj=Course~course
+obj=CourseRepository~repo
+obj=Calendar~cal
+obj=PlanningRepository~db
+
+s-&gt;ui : Enter course name, description and dates
+ui-&gt;api : createCourse(request), authenticated REST + CSRF
+api-&gt;svc : createCourse(username, request)
+svc-&gt;user : authenticated(username).createCourse(...)
+user-&gt;course : new Course(...), validate fields and date order
+combinedFragment=alt~create s db; course:[Invalid fields]
+course.&gt;api : Validation error via service / ApiExceptionHandler
+api.&gt;ui : Error, keep form input
+..=create; course:[Valid course]
+svc:[Begin transaction, acquire owner's PlanningLock]
+svc-&gt;repo : save(course), JDBC / H2
+svc-&gt;course : attach(calendar), notifyObservers()
+course-&gt;cal : update(course)
+cal-&gt;db : replaceCourseDates(course, profile zone or UTC)
+svc-&gt;course : detach(calendar), also on failure
+svc:[Commit course and date markers together, rollback both on error]
+svc.&gt;api : Saved Course
+api.&gt;ui : Created course
+ui-&gt;api : viewCourses()
+api-&gt;svc : viewCourses(username)
+svc-&gt;user : viewCourses(repository)
+user-&gt;repo : findByOwner(userId)
+repo.&gt;ui : Owned courses via User, service and controller
+ui.&gt;s : Show updated dashboard / CLI result
+--=create</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>1262</y>
+      <w>1990</w>
+      <h>1452</h>
+    </coordinates>
+    <panel_attributes>title=SD01 B - Upload materials (F02 / UC02, deterministic)
+autoTick=true
+obj=Student~s
+obj=CourseMaterialsPanel / CLI~ui
+obj=CourseController~api
+obj=MaterialService~svc
+obj=CourseService~owner
+obj=MaterialParser~parser
+obj=Course~course
+obj=MaterialRepository~repo
+
+s-&gt;ui : Select course and PDF / DOCX / TXT files
+ui-&gt;api : uploadMaterial(courseId, files), REST + CSRF
+api-&gt;svc : uploadMaterial(username, courseId, files)
+svc-&gt;owner : getCourse(username, courseId), ownership
+owner.&gt;svc : Owned Course or 404
+svc:[Transactional API batch, GUI sends each file independently]
+combinedFragment=loop [Each uploaded file]~files s repo
+svc-&gt;parser : parse(fileName, bytes)
+parser-&gt;parser + : Check size, format, integrity and readable text
+combinedFragment=alt~parse s repo; parser:[Unsupported / oversized / unreadable]
+parser.&gt;svc : Validation error, no OCR
+svc.&gt;ui : Roll back this API batch, explain error
+..=parse; parser:[Valid file]
+parser.&gt;svc : Normalized file metadata and extracted text
+svc-&gt;course : addMaterial(fileName, fileType, size, text)
+course.&gt;svc : New LearningMaterial
+svc-&gt;repo : save(material, original bytes), JDBC / H2
+--=parse
+--=files
+svc.&gt;ui : Saved materials via controller
+ui-&gt;api : listMaterials / materialContent / downloadMaterial
+api-&gt;svc : listMaterials / getMaterial / download
+svc-&gt;repo : Read metadata, text or original bytes after ownership check
+repo.&gt;ui : Saved content via service and controller
+ui.&gt;s : List materials, preview text or download original</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+</diagram>

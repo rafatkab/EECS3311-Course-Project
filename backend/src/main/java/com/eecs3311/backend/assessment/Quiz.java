@@ -6,7 +6,17 @@ import java.time.Instant;
 import java.util.*;
 
 @JsonIgnoreProperties(ignoreUnknown = true)
-public final class Quiz extends StudyResource {
+public final class Quiz extends StudyResource implements com.eecs3311.backend.planning.ScheduleSubject {
+    private final Set<com.eecs3311.backend.planning.ScheduleObserver> observers = new LinkedHashSet<>();
+    private com.eecs3311.backend.planning.QuizSchedule schedule;
+    @JsonIgnore public com.eecs3311.backend.planning.QuizSchedule getSchedule() { return schedule; }
+    public void schedule(com.eecs3311.backend.planning.QuizSchedule value) {
+        if(value!=null && (!getResourceId().equals(value.quizId()) || !getCourseId().equals(value.courseId()))) throw new IllegalArgumentException("Quiz schedule does not match.");
+        schedule=value;
+    }
+    @Override public void attach(com.eecs3311.backend.planning.ScheduleObserver observer) { observers.add(Objects.requireNonNull(observer)); }
+    @Override public void detach(com.eecs3311.backend.planning.ScheduleObserver observer) { observers.remove(observer); }
+    @Override public void notifyObservers() { List.copyOf(observers).forEach(observer -> observer.update(this)); }
     private final QuizRequest request;
     private final List<QuizQuestion> questions;
     private final String model;

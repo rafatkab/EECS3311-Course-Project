@@ -103,7 +103,9 @@ public class MainView extends VerticalLayout {
         create.setId("create-course");
         create.addThemeVariants(ButtonVariant.LUMO_PRIMARY);
         Button refresh = new Button("Refresh", event -> refreshCourses());
-        HorizontalLayout toolbar = new HorizontalLayout(new H2("My courses"), count, refresh, create);
+        Button calendar = new Button("Calendar", event -> openCalendar());
+        calendar.setId("open-calendar");
+        HorizontalLayout toolbar = new HorizontalLayout(new H2("My courses"), count, refresh, calendar, create);
         toolbar.setWidthFull();
         toolbar.setAlignItems(Alignment.CENTER);
         toolbar.expand(count);
@@ -164,6 +166,11 @@ public class MainView extends VerticalLayout {
             showDashboard(signedInUsername, displayedCourses);
             refreshCourses();
         }));
+    }
+
+    private void openCalendar() {
+        removeAll();
+        add(new CalendarPanel(api,summaryExecutor,()-> {showDashboard(signedInUsername,displayedCourses);refreshCourses();},this::openCourse));
     }
 
     private void openCourseForm() {

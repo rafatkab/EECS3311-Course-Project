@@ -18,8 +18,22 @@ import java.time.LocalDate;
 import java.util.UUID;
 
 /** Immutable course owned by one student; dates are inclusive. */
-public record Course(UUID courseId, UUID ownerId, String name, String description,
-                     LocalDate startDate, LocalDate endDate, Instant createdAt) {
+public final class Course implements com.eecs3311.backend.planning.ScheduleSubject {
+    private final UUID courseId, ownerId;
+    private final String name, description;
+    private final LocalDate startDate, endDate;
+    private final Instant createdAt;
+    private final java.util.Set<com.eecs3311.backend.planning.ScheduleObserver> observers = new java.util.LinkedHashSet<>();
+    @com.fasterxml.jackson.annotation.JsonProperty public UUID courseId() { return courseId; }
+    @com.fasterxml.jackson.annotation.JsonProperty public UUID ownerId() { return ownerId; }
+    @com.fasterxml.jackson.annotation.JsonProperty public String name() { return name; }
+    @com.fasterxml.jackson.annotation.JsonProperty public String description() { return description; }
+    @com.fasterxml.jackson.annotation.JsonProperty public LocalDate startDate() { return startDate; }
+    @com.fasterxml.jackson.annotation.JsonProperty public LocalDate endDate() { return endDate; }
+    @com.fasterxml.jackson.annotation.JsonProperty public Instant createdAt() { return createdAt; }
+    @Override public void attach(com.eecs3311.backend.planning.ScheduleObserver observer) { observers.add(java.util.Objects.requireNonNull(observer)); }
+    @Override public void detach(com.eecs3311.backend.planning.ScheduleObserver observer) { observers.remove(observer); }
+    @Override public void notifyObservers() { List.copyOf(observers).forEach(observer -> observer.update(this)); }
     public com.eecs3311.backend.assessment.Quiz generateStudyResource(com.eecs3311.backend.assessment.QuizRequest request,
             List<LearningMaterial> materials, StudyAssistantFacade assistant) { return assistant.generateQuiz(this, request, materials); }
     public com.eecs3311.backend.assessment.FlashcardDeck generateStudyResource(com.eecs3311.backend.assessment.FlashcardRequest request,
@@ -56,7 +70,7 @@ public record Course(UUID courseId, UUID ownerId, String name, String descriptio
         };
     }
 
-    public Course {
+    public Course(UUID courseId, UUID ownerId, String name, String description, LocalDate startDate, LocalDate endDate, Instant createdAt) {
         if (courseId == null || ownerId == null || createdAt == null) {
             throw new IllegalArgumentException("A course requires an identity and owner.");
         }
@@ -71,5 +85,7 @@ public record Course(UUID courseId, UUID ownerId, String name, String descriptio
         if (startDate == null || endDate == null || endDate.isBefore(startDate)) {
             throw new IllegalArgumentException("Choose valid dates; end date must be on or after start date.");
         }
+        this.courseId=courseId; this.ownerId=ownerId; this.name=name; this.description=description;
+        this.startDate=startDate; this.endDate=endDate; this.createdAt=createdAt;
     }
 }

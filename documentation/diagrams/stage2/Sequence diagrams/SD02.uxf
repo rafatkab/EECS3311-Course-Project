@@ -1,0 +1,119 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>3090</w>
+      <h>2126</h>
+    </coordinates>
+    <panel_attributes>title=SD02 A - Summary or concepts (F03 / UC03 and F04 / UC04, AI-based)
+autoTick=true
+obj=Student~s
+obj=SummaryActions / ConceptActions / CLI~ui
+obj=SummaryController / ConceptSetController~api
+obj=SummaryService / ConceptSetService~svc
+obj=Course~course
+obj=StudyAssistantFacade~facade
+obj=ContentAgent~agent
+obj=AIEngine singleton~engine
+obj=Ollama / compatible provider~llm
+obj=StudyResourceFactory~factory
+obj=SummaryRepository / ConceptSetRepository~repo
+
+s-&gt;ui : Generate or regenerate summary / concepts
+ui-&gt;api : summarize / extractConcepts, REST + CSRF for generation
+api-&gt;svc : summarize(...) / extractConcepts(...), regenerate flag
+svc:[Check course/material ownership, generation lock, hash getContent()]
+svc-&gt;repo : find(courseId, materialId)
+combinedFragment=alt~resource s repo; svc:[Matching saved result and no regeneration]
+repo.&gt;ui : Saved Summary / ConceptSet via service and controller
+..=resource; svc:[Generate or replace]
+svc-&gt;course : generateStudyResource(material or ConceptSet type)
+course-&gt;facade : summarize(material) / extractConcepts(material)
+facade-&gt;agent : summarize(material) / extractConcepts(material)
+agent:[Read LearningMaterial.getContent(), plan source sections]
+combinedFragment=loop [Sections, optional synthesis and at most one repair per output]~sections agent llm
+agent-&gt;engine : generate(context, instruction, settings, timeout, schema)
+engine-&gt;llm : HTTP request, bounded concurrency and timeout
+llm.&gt;engine : Structured response or provider error
+engine.&gt;agent : Completion with content and reported token usage
+agent-&gt;agent + : Validate structure and source IDs, resolve exact quotations
+--=sections
+combinedFragment=alt~valid s repo; agent:[Validated draft]
+agent.&gt;facade : Draft / ConceptDraft, not a saved domain resource
+facade-&gt;factory : createResource(type, material, draft)
+factory.&gt;svc : Summary / ConceptSet via Facade and Course
+svc-&gt;repo : save(resource), only after generation succeeds
+svc.&gt;ui : Saved resource via controller
+ui.&gt;s : Show summary or concepts with source quotations
+..=valid; agent:[Invalid output, insufficient text or provider failure]
+agent.&gt;ui : Error via facade, course, service and controller
+ui.&gt;s : Explain failure, previous saved result remains unchanged
+--=valid
+--=resource
+svc:[Release generation lock, no database transaction spans model calls]
+s-&gt;ui : View saved summary / concepts
+ui-&gt;api : getSummary / getConceptSet, authenticated GET
+api-&gt;svc : getSummary(...) / getConceptSet(...)
+svc-&gt;repo : find(courseId, materialId), verify ownership and source hash
+repo.&gt;ui : Saved resource via service / controller, no model call</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>2226</y>
+      <w>3350</w>
+      <h>1548</h>
+    </coordinates>
+    <panel_attributes>title=SD02 B - Course questions (F05 / UC05, AI-based)
+autoTick=true
+obj=Student~s
+obj=CourseChatPanel / CLI~ui
+obj=ChatController~api
+obj=ChatService~svc
+obj=Course~course
+obj=CourseChat~chat
+obj=StudyAssistantFacade~facade
+obj=ContentAgent~agent
+obj=CourseContextRetriever~retriever
+obj=AIEngine / provider~engine
+obj=ChatRepository~repo
+
+s-&gt;ui : Send a course question or follow-up
+ui-&gt;api : askQuestion(courseId, question), REST + CSRF
+api-&gt;svc : askQuestion(username, courseId, question)
+svc:[Check ownership, question/context limits and generation lock]
+svc-&gt;repo : history(courseId, null)
+repo.&gt;svc : Recent ChatTurn records
+svc-&gt;chat : new CourseChat(course, history)
+svc-&gt;course : askQuestion(question, chat, materials, assistant)
+course-&gt;chat : askQuestion(question, materials, assistant)
+chat-&gt;facade : answerQuestion(course, question, materials, history)
+facade-&gt;agent : answerQuestion(...)
+agent-&gt;retriever : isFollowUp / retrieve(materials, question, recent)
+retriever.&gt;agent : Ranked excerpts, overview searches across materials
+combinedFragment=alt~answer s repo; agent:[Specific question has no matching passages]
+agent.&gt;svc : Insufficient-context AnswerDraft without a model call
+..=answer; agent:[Source context available]
+agent-&gt;engine : generate(source excerpts, question and response schema)
+engine.&gt;agent : Structured answer and source IDs
+agent-&gt;agent + : Validate citations and completeness, one repair if needed
+agent.&gt;svc : Validated AnswerDraft through facade, chat and course
+--=answer
+combinedFragment=alt~saved s repo; svc:[Valid answer or insufficient-context response]
+svc-&gt;repo : save(new ChatTurn(...))
+repo.&gt;ui : Saved answer and source quotations via service / controller
+ui.&gt;s : Display answer, expand sources, load older history if needed
+..=saved; svc:[Provider failure or invalid output after repair]
+svc.&gt;ui : Error, history unchanged, retain question input
+--=saved</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+</diagram>

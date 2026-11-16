@@ -19,6 +19,13 @@ import java.io.ByteArrayOutputStream;
 
 /** Real backend requests, with cookies and CSRF protection; no mock fallback data. */
 public class CourseApi {
+    public CalendarData.State calendar(java.time.Instant from,java.time.Instant to,UUID course) {
+        String path="/api/calendar?from="+java.net.URLEncoder.encode(from.toString(),StandardCharsets.UTF_8)
+                +"&to="+java.net.URLEncoder.encode(to.toString(),StandardCharsets.UTF_8)+(course==null?"":"&course="+course);
+        return quizRead(send(request(path).GET().build()).body(),CalendarData.State.class);
+    }
+    public void addCalendarEvent(CalendarData.Input input) { quizWrite("/api/calendar/events",input,"POST"); }
+    public void removeCalendarEvent(UUID event) { quizWrite("/api/calendar/events/"+event,null,"DELETE"); }
     private String quizPath(UUID course) { return "/api/courses/" + course + "/quizzes"; }
     private String quizWrite(String path, Object body, String method) {
         try {

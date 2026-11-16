@@ -135,3 +135,17 @@ CREATE TABLE IF NOT EXISTS quiz_grades (
     grade_json CLOB NOT NULL
 );
 CREATE INDEX IF NOT EXISTS quiz_grades_quiz ON quiz_grades(quiz_id);
+
+CREATE TABLE IF NOT EXISTS quiz_schedules (
+    quiz_id UUID PRIMARY KEY REFERENCES quizzes(resource_id) ON DELETE CASCADE,
+    course_id UUID NOT NULL REFERENCES courses(course_id) ON DELETE CASCADE,
+    owner_id UUID NOT NULL,
+    title VARCHAR(120) NOT NULL,
+    start_time TIMESTAMP WITH TIME ZONE NOT NULL,
+    end_time TIMESTAMP WITH TIME ZONE NOT NULL,
+    CHECK(end_time > start_time)
+);
+ALTER TABLE calendar_events ADD COLUMN IF NOT EXISTS source_kind VARCHAR(12) NOT NULL DEFAULT 'MANUAL';
+ALTER TABLE calendar_events ADD COLUMN IF NOT EXISTS quiz_id UUID REFERENCES quizzes(resource_id) ON DELETE CASCADE;
+UPDATE calendar_events SET source_kind='STUDY_PLAN' WHERE plan_id IS NOT NULL AND source_kind='MANUAL';
+CREATE UNIQUE INDEX IF NOT EXISTS calendar_quiz_source ON calendar_events(quiz_id);

@@ -11,8 +11,8 @@ import java.util.*;
 public class StudyScheduler {
     public List<Instant> allocate(UUID courseId, StudyProfile profile, PlanRequest request, List<CalendarEvent> events, Instant now) {
         ZoneId zone = ZoneId.of(profile.zoneId());
-        var busy = events.stream().filter(event -> !(event.type().equals("STUDY") && event.courseId().equals(courseId))).toList();
-        Instant deadline = events.stream().filter(event -> event.courseId().equals(courseId) && Set.of("EXAM", "QUIZ").contains(event.type())
+        var busy = events.stream().filter(event -> !event.dateMarker() && !(event.type().equals("STUDY") && event.courseId().equals(courseId))).toList();
+        Instant deadline = events.stream().filter(event -> event.courseId().equals(courseId) && Set.of("EXAM", "QUIZ", "ASSIGNMENT", "DEADLINE").contains(event.type())
                 && event.startTime().isAfter(now)
                 && !event.startTime().isBefore(request.startDate().atStartOfDay(zone).toInstant())
                 && event.startTime().isBefore(request.endDate().plusDays(1).atStartOfDay(zone).toInstant()))

@@ -1,0 +1,591 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates><x>20</x><y>20</y><w>2440</w><h>2280</h></coordinates>
+    <panel_attributes>Implemented API and storage layers (supplement to the Stage 1 class diagram)
+--</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>60</x><y>70</y><w>2320</w><h>90</h></coordinates>
+    <panel_attributes>Vaadin panels call frontend CourseApi; StudyPlannerCli sends HTTP requests directly to the same authenticated REST API.
+SecurityConfiguration and CsrfController protect requests; ApiExceptionHandler returns safe errors.
+The diagram shows selected methods and dependencies, not every helper, DTO, overload or injected field.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>220</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+MainView
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>220</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>CourseController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>220</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>CourseService
+--
++createCourse() / viewCourses() / getCourse()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>220</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+CourseRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2140</x><y>220</y><w>280</w><h>100</h></coordinates>
+    <panel_attributes>JdbcCourseRepository
+--
+SQL implementation</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2040</x><y>260</y><w>110</w><h>20</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;100;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>260</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>260</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>260</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>440</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+CourseMaterialsPanel
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>440</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>CourseController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>440</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>MaterialService
+--
++uploadMaterial() / listMaterials() / getMaterial() / download()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>440</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+MaterialRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2140</x><y>440</y><w>280</w><h>100</h></coordinates>
+    <panel_attributes>JdbcMaterialRepository
+--
+SQL implementation</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2040</x><y>480</y><w>110</w><h>20</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;100;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>480</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>480</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>480</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>660</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+SummaryActions
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>660</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>SummaryController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>660</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>SummaryService
+--
++summarize() / getSummary()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>660</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+SummaryRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2140</x><y>660</y><w>280</w><h>100</h></coordinates>
+    <panel_attributes>JdbcSummaryRepository
+--
+SQL implementation</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2040</x><y>700</y><w>110</w><h>20</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;100;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>700</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>700</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>700</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>880</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+ConceptActions
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>880</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>ConceptSetController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>880</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>ConceptSetService
+--
++extractConcepts() / getConceptSet()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>880</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+ConceptSetRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2140</x><y>880</y><w>280</w><h>100</h></coordinates>
+    <panel_attributes>JdbcConceptSetRepository
+--
+SQL implementation</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2040</x><y>920</y><w>110</w><h>20</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;100;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>920</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>920</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>920</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>1100</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+CourseChatPanel
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>1100</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>ChatController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>1100</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>ChatService
+--
++askQuestion() / viewHistory()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>1100</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+ChatRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2140</x><y>1100</y><w>280</w><h>100</h></coordinates>
+    <panel_attributes>JdbcChatRepository
+--
+SQL implementation</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2040</x><y>1140</y><w>110</w><h>20</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;100;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>1140</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>1140</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>1140</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>1320</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+StudyPlanningPanel
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>1320</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>PlanningController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>1320</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>PlanningService
+--
++profile() / saveProfile() / state() / generate()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>1320</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;JDBC repository&gt;&gt;
+PlanningRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>1360</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>1360</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>1360</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>1540</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+FlashcardPanel
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>1540</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>FlashcardController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>1540</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>FlashcardService
+--
++generate() / get() / list()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>1540</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;JDBC repository&gt;&gt;
+FlashcardRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>1580</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>1580</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>1580</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>1760</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+QuizPanel
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>1760</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>QuizController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>1760</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>QuizService
+--
++generate() / start() / save() / attempt() / gradeSaved()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>1760</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;JDBC repository&gt;&gt;
+QuizRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>1800</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>1800</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>1800</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>1980</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;frontend&gt;&gt;
+CalendarPanel
+--
+Uses CourseApi</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>520</x><y>1980</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>CalendarController
+--
+Authenticated REST endpoint</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>990</x><y>1980</y><w>570</w><h>120</h></coordinates>
+    <panel_attributes>CalendarService
+--
++view() / add() / remove()
+--
+Ownership checks and operation coordination</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1700</x><y>1980</y><w>350</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;JDBC repository&gt;&gt;
+PlanningRepository
+--
+Saved domain data in H2</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>400</x><y>2020</y><w>130</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+REST</panel_attributes>
+    <additional_attributes>10;10;120;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>860</x><y>2020</y><w>140</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;130;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1550</x><y>2020</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>60</x><y>2220</y><w>2350</w><h>60</h></coordinates>
+    <panel_attributes>Generation services also call Course / StudyAssistantFacade. Planning uses PlanPersistence; grading uses QuizSubmissionPersistence; calendar uses CalendarPersistence.
+These transaction services and the detailed calls are shown in SD01-SD06. FlashcardRepository, QuizRepository, GradeRepository and PlanningRepository are concrete JDBC classes.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+</diagram>

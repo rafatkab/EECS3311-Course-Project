@@ -1,0 +1,772 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates><x>20</x><y>20</y><w>1900</w><h>690</h></coordinates>
+    <panel_attributes>A. Course, materials and chat - implemented domain
+--</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>70</x><y>100</y><w>330</w><h>170</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+User
+--
+userId: UUID; name: String
+--
++authenticated(username): User
++createCourse(...): Course
++viewCourses(repository): List&lt;Course&gt;</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>580</x><y>100</y><w>560</w><h>230</h></coordinates>
+    <panel_attributes>Course
+--
+-courseId, ownerId: UUID
+-name, description: String
+-startDate, endDate: LocalDate
+-createdAt: Instant
+--
++addMaterial(...): LearningMaterial
++generateStudyResource(...): StudyResource
++askQuestion(...): ContentAgent.AnswerDraft
++attach / detach / notifyObservers()</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1390</x><y>100</y><w>470</w><h>190</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+LearningMaterial
+--
+materialId, courseId: UUID
+fileName, fileType: String; sizeBytes: long
+uploadDate: Instant; content: String
+--
++getContent(): String</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>580</x><y>450</y><w>560</w><h>150</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+CourseChat
+--
+course: Course; history: List&lt;ChatTurn&gt;
+--
++askQuestion(...): ContentAgent.AnswerDraft
++viewHistory(): List&lt;ChatTurn&gt;</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1390</x><y>450</y><w>470</w><h>170</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+ChatTurn
+--
+turnId, courseId: UUID; sequence: long
+question, answer: String; answerable: boolean
+citations: List&lt;Citation&gt;; model: String
+modelCalls, inputTokens, outputTokens</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>70</x><y>450</y><w>360</w><h>170</h></coordinates>
+    <panel_attributes>User has no email field or in-memory
+course collection. Ownership comes
+from the authenticated username.
+Courses/materials/chat are stored
+through repositories, not in the UI.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>390</x><y>170</y><w>200</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+createCourse</panel_attributes>
+    <additional_attributes>10;10;190;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1130</x><y>170</y><w>270</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+addMaterial</panel_attributes>
+    <additional_attributes>10;10;260;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>790</x><y>320</y><w>20</w><h>140</h></coordinates>
+    <panel_attributes>lt=-&gt;
+askQuestion</panel_attributes>
+    <additional_attributes>10;10;10;130</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1130</x><y>510</y><w>270</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+history snapshot</panel_attributes>
+    <additional_attributes>10;10;260;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates><x>20</x><y>760</y><w>1900</w><h>830</h></coordinates>
+    <panel_attributes>B. Generated resources - inheritance and owned data
+--</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>660</x><y>830</y><w>620</w><h>170</h></coordinates>
+    <panel_attributes>/StudyResource/
+--
+-resourceId, courseId, materialId: UUID
+-createdAt: Instant
+--
++getResourceId / getCourseId / getMaterialId / getCreatedAt
+/view(): String/</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>60</x><y>1100</y><w>330</w><h>250</h></coordinates>
+    <panel_attributes>Summary
+--
+-summaryText: String
+-evidence: List&lt;String&gt;
+-sourceHash: String
+-model; usage counters
+--
++view(): String</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>215</x><y>990</y><w>765</w><h>120</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>755;10;755;50;10;50;10;110</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>430</x><y>1100</y><w>330</w><h>250</h></coordinates>
+    <panel_attributes>ConceptSet
+--
+-concepts: List&lt;Concept&gt;
+-sourceHash: String
+-model; usage counters
+--
++getConcepts(): List&lt;Concept&gt;
++view(): String</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>585</x><y>990</y><w>395</w><h>120</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>385;10;385;50;10;50;10;110</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>800</x><y>1100</y><w>330</w><h>250</h></coordinates>
+    <panel_attributes>StudyPlan
+--
+-request: PlanRequest
+-profile: StudyProfile
+-priorityTopics: List&lt;StudyTopic&gt;
+-sessions: List&lt;StudySession&gt;
+--
++getSessions(): List&lt;StudySession&gt;
++attach / detach / notifyObservers()
++view(): String</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>955</x><y>990</y><w>25</w><h>120</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>15;10;15;50;10;50;10;110</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1170</x><y>1100</y><w>330</w><h>250</h></coordinates>
+    <panel_attributes>FlashcardDeck
+--
+-request: FlashcardRequest
+-cards: List&lt;Flashcard&gt;
+-model; usage counters
+--
++viewCards(): List&lt;Flashcard&gt;
++view(): String</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>960</x><y>990</y><w>385</w><h>120</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10;10;10;50;375;50;375;110</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1540</x><y>1100</y><w>330</w><h>250</h></coordinates>
+    <panel_attributes>Quiz
+--
+-request: QuizRequest
+-questions: List&lt;QuizQuestion&gt;
+-schedule: QuizSchedule
+--
++startQuiz(): Quiz.View
++submitQuiz(attempt, service): GradeResult
++schedule / getSchedule
++attach / detach / notifyObservers()</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>960</x><y>990</y><w>755</w><h>120</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;-</panel_attributes>
+    <additional_attributes>10;10;10;50;745;50;745;110</additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>800</x><y>1440</y><w>330</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+StudySession
+--
+topic, activityType, instructions
+startTime: Instant; duration: int
++endTime(): Instant</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1170</x><y>1440</y><w>330</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+Flashcard
+--
+question, answer, citations</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1540</x><y>1440</y><w>330</w><h>100</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+QuizQuestion
+--
+question, type, choices, expectedAnswer
+points, citations; +publicView()</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>955</x><y>1340</y><w>20</w><h>110</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+sessions 1..*</panel_attributes>
+    <additional_attributes>10;10;10;100</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1325</x><y>1340</y><w>20</w><h>110</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+cards 1..*</panel_attributes>
+    <additional_attributes>10;10;10;100</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1695</x><y>1340</y><w>20</w><h>110</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;&lt;&lt;&lt;-
+questions 1..*</panel_attributes>
+    <additional_attributes>10;10;10;100</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>60</x><y>1440</y><w>640</w><h>100</h></coordinates>
+    <panel_attributes>Each resource belongs to a course. materialId is optional for
+course-wide plans, decks and quizzes; selected source IDs live
+in requests/citations. Additional evidence and usage fields are
+omitted from some boxes for readability.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates><x>20</x><y>1640</y><w>1900</w><h>970</h></coordinates>
+    <panel_attributes>C. Agents, Facade, Singleton and Simple Factory
+--</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>70</x><y>1720</y><w>490</w><h>230</h></coordinates>
+    <panel_attributes>&lt;&lt;Facade&gt;&gt;
+StudyAssistantFacade
+--
++summarize(material): Summary
++extractConcepts(material): ConceptSet
++answerQuestion(...): AnswerDraft
++generateStudyPlan(...): StudyPlan
++generateFlashcards(...): FlashcardDeck
++generateQuiz(...): Quiz</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>700</x><y>1720</y><w>470</w><h>220</h></coordinates>
+    <panel_attributes>&lt;&lt;Simple Factory&gt;&gt;
+StudyResourceFactory
+--
++createResource(type, source, draft, ...): StudyResource
++sourceHash(text): String
+--
+Creates Summary, ConceptSet, StudyPlan,
+FlashcardDeck and Quiz from validated drafts.
+Also builds StudySession objects from Java times.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1350</x><y>1720</y><w>500</w><h>190</h></coordinates>
+    <panel_attributes>StudyScheduler
+--
++allocate(courseId, profile, request, events, now)
+ : List&lt;Instant&gt;
+--
+Checks availability, shared weekly budget,
+commitments and upcoming academic deadlines.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>70</x><y>2100</y><w>420</w><h>180</h></coordinates>
+    <panel_attributes>ContentAgent
+--
++summarize(material): Draft
++extractConcepts(material): ConceptDraft
++answerQuestion(...): AnswerDraft
+--
+Sections, citations and one output repair.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>700</x><y>2100</y><w>470</w><h>180</h></coordinates>
+    <panel_attributes>PlanningAgent
+--
++generateStudyPlan(course, profile, request,
+ materials, events): Draft
+--
+Chooses topics/activities, not start times.
+Reads recent grades through GradeRepository.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1350</x><y>2100</y><w>500</w><h>180</h></coordinates>
+    <panel_attributes>AssessmentAgent
+--
++generateFlashcards(...): FlashcardDraft
++generateQuiz(...): QuizGenerator.Draft
+--
+Validates cards and delegates quiz generation.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>70</x><y>2420</y><w>420</w><h>130</h></coordinates>
+    <panel_attributes>CourseContextRetriever
+--
++retrieve(materials, question, history)
++isFollowUp / isOverview
+--
+Ranks passages without embeddings.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>700</x><y>2420</y><w>470</w><h>150</h></coordinates>
+    <panel_attributes>&lt;&lt;Singleton&gt;&gt;
+AIEngine
+--
+-AIEngine()
+--
++getInstance(): AIEngine {static}
++generate(context, instruction, settings, ...): Completion</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>1350</x><y>2420</y><w>500</w><h>130</h></coordinates>
+    <panel_attributes>QuizGenerator
+--
++generate(course, request, materials): Draft
+--
+Builds source blanks, validates keys/choices,
+requires exact question count.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>550</x><y>1820</y><w>160</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+creates</panel_attributes>
+    <additional_attributes>10;10;150;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>550</x><y>1880</y><w>1060</w><h>120</h></coordinates>
+    <panel_attributes>lt=-&gt;
+allocates times</panel_attributes>
+    <additional_attributes>10;10;80;10;80;110;1050;110;1050;30</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>290</x><y>1940</y><w>20</w><h>170</h></coordinates>
+    <panel_attributes>lt=-&gt;
+uses</panel_attributes>
+    <additional_attributes>10;10;10;160</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>510</x><y>1940</y><w>435</w><h>170</h></coordinates>
+    <panel_attributes>lt=-&gt;
+uses</panel_attributes>
+    <additional_attributes>10;10;10;70;425;70;425;160</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>530</x><y>1940</y><w>1080</w><h>170</h></coordinates>
+    <panel_attributes>lt=-&gt;
+uses</panel_attributes>
+    <additional_attributes>10;10;10;110;1070;110;1070;160</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>270</x><y>2270</y><w>20</w><h>160</h></coordinates>
+    <panel_attributes>lt=-&gt;
+retrieves</panel_attributes>
+    <additional_attributes>10;10;10;150</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>480</x><y>2230</y><w>380</w><h>200</h></coordinates>
+    <panel_attributes>lt=-&gt;
+generate</panel_attributes>
+    <additional_attributes>10;10;150;10;150;140;370;140;370;190</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>925</x><y>2270</y><w>20</w><h>160</h></coordinates>
+    <panel_attributes>lt=-&gt;
+generate</panel_attributes>
+    <additional_attributes>10;10;10;150</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1000</x><y>2230</y><w>360</w><h>200</h></coordinates>
+    <panel_attributes>lt=-&gt;
+generate</panel_attributes>
+    <additional_attributes>350;10;260;10;260;140;10;140;10;190</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1590</x><y>2270</y><w>20</w><h>160</h></coordinates>
+    <panel_attributes>lt=-&gt;
+delegates</panel_attributes>
+    <additional_attributes>10;10;10;150</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1000</x><y>2490</y><w>360</w><h>110</h></coordinates>
+    <panel_attributes>lt=-&gt;
+generate</panel_attributes>
+    <additional_attributes>350;10;230;10;230;100;10;100;10;80</additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates><x>1990</x><y>20</y><w>1830</w><h>1050</h></coordinates>
+    <panel_attributes>D. Observer and persisted calendar state
+--</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2040</x><y>100</y><w>480</w><h>170</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+ScheduleSubject
+--
++attach(observer: ScheduleObserver)
++detach(observer: ScheduleObserver)
++notifyObservers()</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3000</x><y>100</y><w>620</w><h>120</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+ScheduleObserver
+--
++update(source: ScheduleSubject)</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2040</x><y>390</y><w>320</w><h>160</h></coordinates>
+    <panel_attributes>&lt;&lt;reference&gt;&gt;
+Course / StudyPlan / Quiz
+--
+Each implements ScheduleSubject.
+Each owns a transient observer set.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3000</x><y>390</y><w>620</w><h>200</h></coordinates>
+    <panel_attributes>&lt;&lt;ConcreteObserver&gt;&gt;
+Calendar
+--
+-owner: UUID; -repository: PlanningRepository
+--
++update(source: ScheduleSubject)
++viewEvents(from, to): List&lt;CalendarEvent&gt;
++planningEvents(profile, request)
++addEvent(event); +removeEvent(course, event)</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2040</x><y>700</y><w>480</w><h>190</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+StudyProfile
+--
+ownerId; availableStudyTime (weekly minutes)
+studyPreferences, studyHabits, zoneId
+availability: List&lt;Availability&gt;
+--
++updateAvailability(minutes, zone, windows)
++updatePreferences(preferences, habits)</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2690</x><y>740</y><w>480</w><h>150</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+CalendarEvent
+--
+eventId, ownerId, courseId, planId, quizId
+type, title, sourceKind
+startTime, endTime: Instant
++dateMarker(): boolean</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3320</x><y>740</y><w>430</w><h>150</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+QuizSchedule
+--
+quizId, courseId, ownerId
+title: String
+startTime, endTime: Instant</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2510</x><y>160</y><w>500</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+notify update(this)</panel_attributes>
+    <additional_attributes>10;10;490;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2190</x><y>260</y><w>20</w><h>140</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;10;130</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>3290</x><y>210</y><w>20</w><h>190</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;10;180</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2920</x><y>580</y><w>400</w><h>170</h></coordinates>
+    <panel_attributes>lt=-&gt;
+stored events</panel_attributes>
+    <additional_attributes>390;10;390;70;10;70;10;160</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>3450</x><y>580</y><w>20</w><h>170</h></coordinates>
+    <panel_attributes>lt=-&gt;
+quiz date</panel_attributes>
+    <additional_attributes>10;10;10;160</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>2040</x><y>940</y><w>1700</w><h>90</h></coordinates>
+    <panel_attributes>Calendar.update handles Course date markers, StudyPlan sessions and explicit Quiz schedules.
+CourseService, PlanPersistence and CalendarPersistence save each source and its events in the same transaction.
+Profiles are shared across courses by owner. Calendar changes affect the next plan; existing plans are not silently regenerated.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLPackage</id>
+    <coordinates><x>1990</x><y>1130</y><w>1830</w><h>1480</h></coordinates>
+    <panel_attributes>E. Quiz attempts and Strategy grading
+--</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2040</x><y>1210</y><w>450</w><h>160</h></coordinates>
+    <panel_attributes>&lt;&lt;reference&gt;&gt;
+Quiz
+--
++startQuiz(): Quiz.View (keys hidden)
++submitQuiz(attempt, service): GradeResult</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3000</x><y>1210</y><w>740</w><h>160</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+QuizAttempt
+--
+attemptId, quizId: UUID; version: int
+createdAt, submittedAt: Instant; responses: Map&lt;UUID, String&gt;
+--
+Drafts can be resumed; finished responses are immutable.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2040</x><y>1510</y><w>650</w><h>200</h></coordinates>
+    <panel_attributes>&lt;&lt;Strategy context; prototype per operation&gt;&gt;
+QuizGradingService
+--
+-strategy: GradingStrategy
+--
++setStrategy(strategy)
++gradeQuiz(quiz, attempt): GradeResult
+--
+Selects strategy per question; Java computes weighted totals.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3000</x><y>1510</y><w>740</w><h>140</h></coordinates>
+    <panel_attributes>&lt;&lt;interface&gt;&gt;
+GradingStrategy
+--
++grade(question: QuizQuestion, response: String,
+ budget: GradingBudget): GradeResult.QuestionGrade</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2790</x><y>1840</y><w>450</w><h>170</h></coordinates>
+    <panel_attributes>DeterministicGradingStrategy
+--
++grade(...): QuestionGrade
+--
+Multiple-choice key comparison.
+Binary choices supported when present.
+No model call.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3300</x><y>1840</y><w>450</w><h>220</h></coordinates>
+    <panel_attributes>AIGradingStrategy
+--
++grade(...): QuestionGrade
+--
+Normalized exact short-answer match first.
+Otherwise AI verdict + one repair;
+Java maps verdict to points and feedback.
+Uses AIEngine.getInstance().generate(...).</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>2040</x><y>2170</y><w>650</w><h>210</h></coordinates>
+    <panel_attributes>&lt;&lt;record&gt;&gt;
+GradeResult
+--
+gradeId, quizId, attemptId; gradedAt
+earnedPoints, totalPoints, percentage
+feedback; questions: List&lt;QuestionGrade&gt;
+weakAreas: List&lt;String&gt;; model; usage counters</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLClass</id>
+    <coordinates><x>3000</x><y>2220</y><w>740</w><h>150</h></coordinates>
+    <panel_attributes>QuizSubmissionPersistence
+--
++submit(attempt, result)
+--
+Version-check and finish attempt, then save grade in one
+transaction through QuizRepository and GradeRepository.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2480</x><y>1280</y><w>530</w><h>20</h></coordinates>
+    <panel_attributes>lt=&lt;-
+quizId</panel_attributes>
+    <additional_attributes>10;10;520;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2280</x><y>1360</y><w>20</w><h>160</h></coordinates>
+    <panel_attributes>lt=-&gt;
+gradeQuiz</panel_attributes>
+    <additional_attributes>10;10;10;150</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2680</x><y>1570</y><w>330</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+setStrategy / grade</panel_attributes>
+    <additional_attributes>10;10;320;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2990</x><y>1640</y><w>220</w><h>210</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>210;10;210;110;10;110;10;200</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>3490</x><y>1640</y><w>20</w><h>210</h></coordinates>
+    <panel_attributes>lt=&lt;&lt;.</panel_attributes>
+    <additional_attributes>10;10;10;200</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2290</x><y>1700</y><w>20</w><h>480</h></coordinates>
+    <panel_attributes>lt=-&gt;
+creates</panel_attributes>
+    <additional_attributes>10;10;10;470</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>2680</x><y>2290</y><w>330</w><h>20</h></coordinates>
+    <panel_attributes>lt=-&gt;
+stores result</panel_attributes>
+    <additional_attributes>320;10;10;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>2040</x><y>2450</y><w>1700</w><h>110</h></coordinates>
+    <panel_attributes>QuizService checks ownership, attempt versions and complete responses before grading.
+New submissions finish and save grades atomically. Reopening a saved grade does not call AI.
+Older finished attempts can be graded once; failures leave saved responses and earlier results unchanged.
+PlanningAgent reads recent GradeRepository results when the student next generates a plan.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+</diagram>

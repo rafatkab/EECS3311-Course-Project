@@ -164,9 +164,8 @@ The factory assembles sessions from the scheduler output rather than asking the 
 carry material citations. Calendar.update receives the changed plan as its event
 payload. The Observer projection and latest plan are saved atomically in H2.
 
-F10 is partially supported through event add/remove/list and plan synchronization.
-The full calendar interface and Course/Quiz observer subjects remain future work.
-F06 uses Facade, Singleton, Simple Factory, and Observer; Strategy remains pending.
+F10 now provides the dashboard calendar and Course/Quiz observer subjects; see
+stage2-f10.md. F06 uses Facade, Singleton, Simple Factory, and Observer. F09 adds Strategy.
 
 Limits: 28 availability windows, 50 materials / 1,000,000 extracted characters per
 course, six representative source excerpts, up to two calls per passage (12 total), and a shared 180-second generation deadline.

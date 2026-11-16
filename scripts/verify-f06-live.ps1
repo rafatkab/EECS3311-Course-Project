@@ -1,5 +1,5 @@
 # Prerequisites: packaged apps, running Ollama, downloaded model, Chrome/playwright-core.
-param([string] $Model = 'qwen2.5:1.5b')
+param([string] $Model = 'qwen2.5:1.5b', [switch] $IncludeF10)
 $ErrorActionPreference = 'Stop'
 $repoPath = Split-Path $PSScriptRoot -Parent
 $javaPath = Join-Path $env:JAVA_HOME 'bin\java.exe'
@@ -68,6 +68,10 @@ try {
         [IO.File]::WriteAllText((Join-Path $runPath 'plan.json'), $planJson)
         node scripts/verify-f06-live-browser.mjs
         if ($LASTEXITCODE -ne 0) { throw 'Live planning browser verification failed.' }
+        if ($IncludeF10) {
+            node scripts/verify-f10-live-browser.mjs
+            if ($LASTEXITCODE -ne 0) { throw 'Live calendar integration verification failed.' }
+        }
         $state = (& $javaPath cli/StudyPlannerCli.java plan $course.courseId | Out-String) | ConvertFrom-Json
         if ($LASTEXITCODE -ne 0 -or $state.plan.sessions.Count -ne 4 -or @($state.events | Where-Object {$_.type -eq 'STUDY'}).Count -ne 4) { throw 'Calendar synchronization or regeneration failed.' }
         Write-Output "PASS: real $Model planning recommendations, profile personalization inputs, deterministic busy/deadline scheduling, citations, GUI regeneration, and calendar synchronization."

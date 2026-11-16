@@ -80,7 +80,7 @@ planning methods. Calls use the existing background executor and show progress/e
 form interaction is temporarily disabled during a request. Current form values are
 preserved on failure. Dates display in the saved plan's time zone. Busy/quiz/exam
 inputs use the saved profile's time zone. Other courses' stored events also block time.
-The full F10 calendar interface remains pending.
+F10 now provides the dashboard calendar; see below.
 ## F07 flashcards
 
 Expand **Flashcards** in a course. Set the maximum, optional material selection,
@@ -128,3 +128,16 @@ the student can save or retry. Results reopen without AI. Older finished attempt
 without a result show **Grade saved attempt**, using `CourseApi.gradeQuizAttempt`.
 AI-assisted feedback is identified; exact/choice marks are labeled Answer key.
 Starting a new attempt is the way to retry after a successful submission.
+
+## F10 dashboard calendar
+
+MainView's **Calendar** button opens CalendarPanel. It supports month/week/agenda,
+previous/next/today/date navigation, course filtering, day selection, event creation,
+manual removal, and saved-quiz scheduling/rescheduling/unscheduling. CalendarData and
+CourseApi carry typed data. Flow escapes text; mobile month cells show counts while
+the agenda shows full event details.
+
+Times use the profile zone or UTC. Missing/ambiguous DST times are rejected rather
+than shifted silently. Background requests preserve form input on failure. The list
+explains source-managed events and flags overlaps requiring study-plan regeneration.
+Calendar views and event changes make no extra AI calls.

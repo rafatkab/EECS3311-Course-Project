@@ -1,0 +1,75 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>5250</w>
+      <h>1734</h>
+    </coordinates>
+    <panel_attributes>title=SD05 - Submit and grade quiz (F09 / UC09, hybrid)
+autoTick=true
+obj=Student~s
+obj=QuizPanel / CLI~ui
+obj=QuizController~api
+obj=QuizService~svc
+obj=Quiz~quiz
+obj=QuizGradingService (new context)~grading
+obj=DeterministicGradingStrategy~rule
+obj=AIGradingStrategy~ai
+obj=AIEngine / provider~engine
+obj=QuizSubmissionPersistence~store
+obj=QuizRepository / GradeRepository~repo
+
+s-&gt;ui : Finish attempt, or grade an older finished attempt
+ui-&gt;api : submit / grade, responses and expected version, REST + CSRF
+api-&gt;svc : save(..., submit=true) / gradeSaved(...)
+svc:[Check ownership, attempt lock, version, response IDs and completeness]
+combinedFragment=alt~cached s repo; svc:[Older finished attempt already has a grade]
+svc-&gt;repo : grades.find(quizId, attemptId)
+repo.&gt;ui : Cached GradeResult via service / controller, no model call
+..=cached; svc:[New grade required]
+svc-&gt;quiz : submitQuiz(attempt, grading.getObject())
+quiz-&gt;grading : gradeQuiz(quiz, attempt)
+grading:[Validate all stored keys, points and source criteria before AI calls]
+combinedFragment=loop [Each question]~questions grading engine
+combinedFragment=alt~strategy grading engine; grading:[Multiple choice]
+grading-&gt;grading + : setStrategy(deterministic)
+grading-&gt;rule : grade(question, response, budget)
+rule.&gt;grading : Full / zero points and feedback from saved key
+..=strategy; grading:[Short answer]
+grading-&gt;grading + : setStrategy(ai)
+grading-&gt;ai : grade(question, response, budget)
+combinedFragment=alt~literal grading engine; ai:[Normalized response matches key]
+ai.&gt;grading : Full points, EXACT_MATCH, no model call
+..=literal; ai:[Semantic evaluation needed]
+ai-&gt;engine : Source, saved key, rubric and untrusted response
+engine.&gt;ai : CORRECT / PARTIAL / INCORRECT and reason code
+ai-&gt;ai + : Validate verdict, at most one repair
+ai-&gt;ai + : Java assigns full / half / zero points and builds feedback
+ai.&gt;grading : QuestionGrade, or error after failed repair / provider failure
+--=literal
+--=strategy
+--=questions
+combinedFragment=alt~outcome s repo; grading:[All question grades valid]
+grading.&gt;quiz : GradeResult with Java-calculated weighted totals and weak areas
+quiz.&gt;svc : GradeResult
+combinedFragment=alt~persist svc repo; svc:[New submission]
+svc-&gt;store : submit(finishedAttempt, result)
+store-&gt;repo : Version-checked attempt update and grade save in one transaction
+..=persist; svc:[Older finished attempt without grade]
+svc-&gt;repo : GradeRepository.save(result), keep finished responses
+--=persist
+svc.&gt;ui : Saved score, feedback, source review and weak areas
+ui.&gt;s : Display results, next plan can use saved weaknesses
+..=outcome; grading:[Invalid criteria, provider failure or storage error]
+svc.&gt;ui : Error, no partial grade, saved attempt unchanged / transaction rolled back
+ui.&gt;s : Preserve form answers for Save draft or retry
+--=outcome
+--=cached</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+</diagram>

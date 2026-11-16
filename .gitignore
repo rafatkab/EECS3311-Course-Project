@@ -7,3 +7,6 @@ config.local.properties
 **/data/
 *.mv.db
 *.trace.db
+
+# Keep demonstration recordings locally; share hosted video links in the report.
+/documentation/demonstrations/*.mp4

@@ -102,8 +102,8 @@ section/call counts, and provider-reported tokens (`-1` means not reported).
 `ContentAgent`, the shared `AIEngine.getInstance()`, and `StudyResourceFactory` to
 create a `Summary` extending `StudyResource`. The repository persists the latest
 summary per material with a source hash. Failed generation never overwrites it.
-The simple factory constructs Summary, ConceptSet, and StudyPlan; other resource types
-are not implemented. F09 now implements Strategy; F06 implements Observer for study-plan calendar synchronization.
+The simple factory constructs Summary, ConceptSet, StudyPlan, FlashcardDeck, and Quiz.
+F09 implements Strategy; F10 completes Course/StudyPlan/Quiz calendar observers.
 
 The agent splits up to 32,000 characters into approximately 6000-character sections,
 summarizes each, and synthesizes multiple sections. The model selects numbered
@@ -213,8 +213,7 @@ model generation. `PlanningLock` coordinates profile/event changes and generatio
 the same owner, including plans from different courses; competing writes receive 409.
 
 H2 adds `study_profiles`, `study_plans`, and `calendar_events` on startup without deleting
-existing data. The full F10 calendar UI, Course/Quiz subjects, and automatic assessment
-integration remain future work. This feature uses Facade, Singleton, Simple Factory,
+existing data. F10 now supplies the calendar UI and Course/Quiz subjects; F09 supplies assessment results. This feature uses Facade, Singleton, Simple Factory,
 and Observer; it adds no application dependencies or model settings.
 ## F07 flashcards
 
@@ -333,3 +332,30 @@ five recent quizzes to PlanningAgent. Correct retakes replace earlier weaknesses
 that planning snapshot. Saved plans change only on regeneration. AI feedback may be
 wrong and needs source review. Usage in saved results covers successful operations;
 -1 token counts mean unavailable. No new dependency or AI configuration is required.
+
+## F10 calendar
+
+- GET `/api/calendar?from=INSTANT&to=INSTANT[&course=UUID]`: owned courses, profile zone
+  (UTC if absent), and events. Range limit: 366 days. Omit course for all courses.
+- POST `/api/calendar/events`: `{courseId,type,title,startTime,endTime,quizId?}`.
+  Types: BUSY/EXAM/QUIZ/ASSIGNMENT/DEADLINE. Title required, up to 120 characters;
+  duration 1 second–7 days, within course dates. Optional quizId requires QUIZ and
+  a saved quiz in that course. Repeating that quizId reschedules the same event.
+- DELETE `/api/calendar/events/{event}`: remove a manual event or unschedule a linked
+  quiz. Course date markers and generated study sessions are source-managed.
+
+Writes require CSRF and the owner planning lock. Academic/busy conflicts return 409.
+New commitments may overlap old study sessions, which the UI flags until regeneration.
+F06 avoids commitments and finishes before an upcoming EXAM/QUIZ/ASSIGNMENT/DEADLINE
+in the plan period. Course-specific event endpoints use the same validation.
+
+Course, StudyPlan, and Quiz implement ScheduleSubject; Calendar implements
+ScheduleObserver.update(source). Course creation atomically projects date markers.
+Calendar reads backfill older courses and refresh marker boundaries after profile-zone
+changes. Markers do not block study time. QuizSchedule stores an explicit selected date;
+CalendarPersistence saves/removes its source and event together through Observer.
+Failures roll back both. Schema startup adds source_kind, quiz_id and quiz_schedules
+without deleting existing data. Quiz generation does not invent a date.
+
+Calendar management is deterministic; AI enters through F06's recommendations.
+No new dependency or provider setting. See stage2-f10.md and CalendarApiTests.

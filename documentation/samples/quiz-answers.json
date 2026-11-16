@@ -1,0 +1,7 @@
+{
+  "version": 0,
+  "responses": {
+    "FIRST_QUESTION_ID": "Your answer",
+    "SECOND_QUESTION_ID": "Exact text of your selected choice"
+  }
+}

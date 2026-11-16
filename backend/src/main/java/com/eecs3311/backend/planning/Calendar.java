@@ -20,8 +20,16 @@ public final class Calendar implements ScheduleObserver {
         repository.addEvent(event);
     }
     public boolean removeEvent(UUID course, UUID event) { return repository.removeManualEvent(owner, course, event); }
-    @Override public void update(StudyPlan plan) {
-        if (!owner.equals(plan.getProfile().ownerId())) throw new IllegalArgumentException("Study plan ownership does not match.");
-        repository.replaceStudySessions(owner, plan);
+    @Override public void update(ScheduleSubject source) {
+        if (source instanceof StudyPlan plan) {
+            if (!owner.equals(plan.getProfile().ownerId())) throw new IllegalArgumentException("Study plan ownership does not match.");
+            repository.replaceStudySessions(owner, plan);
+        } else if (source instanceof com.eecs3311.backend.course.Course course) {
+            if (!owner.equals(course.ownerId())) throw new IllegalArgumentException("Course ownership does not match.");
+            String zone = repository.profile(owner).map(StudyProfile::zoneId).orElse("UTC");
+            repository.replaceCourseDates(course, java.time.ZoneId.of(zone));
+        } else if (source instanceof com.eecs3311.backend.assessment.Quiz quiz) {
+            repository.replaceQuizEvent(owner, quiz);
+        } else throw new IllegalArgumentException("Unsupported calendar source.");
     }
 }

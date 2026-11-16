@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLGeneric</id>
+    <coordinates><x>300</x><y>30</y><w>1770</w><h>2390</h></coordinates>
+    <panel_attributes>Study Planner - implemented Stage 2 system
+halign=left</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates><x>50</x><y>1040</y><w>140</w><h>130</h></coordinates>
+    <panel_attributes>Student / User</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLActor</id>
+    <coordinates><x>2210</x><y>1010</y><w>220</w><h>150</h></coordinates>
+    <panel_attributes>Ollama / compatible
+AI provider</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>150</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC01
+Create Course</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>185</y><w>220</w><h>925</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;915;85;915;85;10;210;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>310</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC02
+Upload Learning Materials</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>345</y><w>220</w><h>765</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;755;85;755;85;10;210;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>470</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC03
+Generate / regenerate Summary</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>505</y><w>220</w><h>605</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;595;85;595;85;10;210;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>630</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC04
+Extract / regenerate Concepts</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>665</y><w>220</w><h>445</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;435;85;435;85;10;210;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>790</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC05
+Ask Course Question / Follow-up</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>825</y><w>220</w><h>285</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;275;85;275;85;10;210;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>950</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC06
+Generate / regenerate Study Plan</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>985</y><w>220</w><h>125</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;115;85;115;85;10;210;10</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>1190</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC07
+Generate / study Flashcards</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>1090</y><w>220</w><h>155</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;85;10;85;145;210;145</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>1350</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC08
+Generate Quiz</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>1090</y><w>220</w><h>315</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;85;10;85;305;210;305</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>1510</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC09
+Attempt / submit Quiz and view Grade</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>1090</y><w>220</w><h>475</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;85;10;85;465;210;465</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>1830</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC10
+View Calendar</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>1090</y><w>220</w><h>795</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;85;10;85;785;210;785</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>1990</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC10.1
+Manage Events / schedule saved Quiz</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>390</x><y>2180</y><w>430</w><h>90</h></coordinates>
+    <panel_attributes>UC11
+Maintain Study Profile</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>1090</y><w>220</w><h>1145</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;85;10;85;1135;210;1135</additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>310</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Process uploaded material
+(validate, extract text, store original)</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>470</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Summarize content with AI
+and validate source quotations</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>630</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Extract concepts with AI
+and validate source quotations</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>790</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Retrieve course passages
+and generate a supported answer</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>950</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Recommend study topics
+and activities with AI</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1590</x><y>950</y><w>410</w><h>90</h></coordinates>
+    <panel_attributes>Allocate valid times in Java
+and save StudyPlan</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1590</x><y>1080</y><w>410</w><h>90</h></coordinates>
+    <panel_attributes>Synchronize generated
+sessions with Calendar</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>1190</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Generate flashcard content
+and validate source answers</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>1350</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Select phrases / distractors with AI;
+Java builds source-based questions</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>1510</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Grade Quiz
+(select strategy per question)</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1590</x><y>1450</y><w>410</w><h>90</h></coordinates>
+    <panel_attributes>Grade choice answers
+using the saved key</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1590</x><y>1590</y><w>410</w><h>90</h></coordinates>
+    <panel_attributes>Grade unmatched short answers
+with AI; Java computes marks</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>1720</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Save / resume Draft attempt</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>1990</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>Validate event changes
+and save / synchronize events</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLUseCase</id>
+    <coordinates><x>1110</x><y>2180</y><w>420</w><h>90</h></coordinates>
+    <panel_attributes>View saved resources, chat,
+plans, decks, quizzes and grades</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>345</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>505</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>665</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>825</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>985</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>1225</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>1385</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>1545</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>1010</y><w>970</w><h>50</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;180;10;180;40;960;40;960;30</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1785</x><y>1030</y><w>20</w><h>60</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;10;50</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>1485</y><w>80</w><h>80</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;
+[choice question]</panel_attributes>
+    <additional_attributes>70;10;10;70</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>1560</y><w>80</w><h>85</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;
+[semantic evaluation needed]</panel_attributes>
+    <additional_attributes>70;75;10;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>1570</y><w>310</w><h>205</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;
+[save / resume]</panel_attributes>
+    <additional_attributes>300;195;10;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>595</x><y>1910</y><w>20</w><h>90</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;extend&gt;&gt;
+[event change selected]</panel_attributes>
+    <additional_attributes>10;80;10;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>810</x><y>2025</y><w>310</w><h>20</h></coordinates>
+    <panel_attributes>lt=.&gt;
+&lt;&lt;include&gt;&gt;</panel_attributes>
+    <additional_attributes>10;10;300;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>505</y><w>700</w><h>585</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;590;10;590;575;690;575</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>665</y><w>700</w><h>425</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;590;10;590;415;690;415</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>825</y><w>700</w><h>265</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;590;10;590;255;690;255</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>1070</y><w>700</w><h>175</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;165;590;165;590;10;690;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>1070</y><w>700</w><h>335</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;325;590;325;590;10;690;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1520</x><y>910</y><w>700</w><h>180</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;85;40;85;40;10;590;10;590;170;690;170</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>1990</x><y>1100</y><w>230</w><h>545</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;535;150;535;150;10;220;10</additional_attributes>
+  </element>
+  <element>
+    <id>Relation</id>
+    <coordinates><x>180</x><y>1120</y><w>940</w><h>1220</h></coordinates>
+    <panel_attributes>lt=-</panel_attributes>
+    <additional_attributes>10;10;50;10;50;1210;820;1210;820;1105;930;1105</additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>1590</x><y>1790</y><w>410</w><h>160</h></coordinates>
+    <panel_attributes>Calendar actions are deterministic.
+F06 combines AI recommendations
+with Java scheduling. Course date
+markers, generated sessions and
+explicit quiz dates use Observer.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+  <element>
+    <id>UMLNote</id>
+    <coordinates><x>1590</x><y>2110</y><w>410</w><h>220</h></coordinates>
+    <panel_attributes>UC11 is S01 in the Stage 1 picture
+and UC-11 in the Stage 1 report.
+
+A matching short answer needs no AI.
+Drafts hide answer keys; finished
+attempts expose source review.
+
+Authentication is a precondition,
+not a counted feature.</panel_attributes>
+    <additional_attributes></additional_attributes>
+  </element>
+</diagram>

@@ -1,0 +1,59 @@
+{
+  "implementation": "Working-tree implementation, 2026-11-10. Originals are not overwritten.",
+  "artifacts": [
+    {
+      "file": "Sequence diagrams/SD01.uxf",
+      "original": "Sequence diagrams/SD01.uxf",
+      "description": "F01 course creation and F02 material upload",
+      "originalSha256": "a1b011d940703c79169d46ac1ffe8fa72a02a160e498b926bc216c2036b0afbb"
+    },
+    {
+      "file": "Sequence diagrams/SD02.uxf",
+      "original": "Sequence diagrams/SD02.uxf",
+      "description": "F03 summaries, F04 concepts and F05 course questions",
+      "originalSha256": "026ab688860ab756b5e3dbb595674656fe4d903b137f96c14f27a78460d07d1f"
+    },
+    {
+      "file": "Sequence diagrams/SD03.uxf",
+      "original": "Sequence diagrams/SD03.uxf",
+      "description": "F06 study planning and UC11 study profile",
+      "originalSha256": "b87a57652fac68630a0e286a98e27c4c43f929ee8d2b1661267ef4ce9022eee1"
+    },
+    {
+      "file": "Sequence diagrams/SD04.uxf",
+      "original": "Sequence diagrams/SD04.uxf",
+      "description": "F07 flashcards and F08 quiz generation / attempts",
+      "originalSha256": "c5d2be42c2843e2f2f1c6119586474837e73dfa93514ccb016186ff99ca17d00"
+    },
+    {
+      "file": "Sequence diagrams/SD05.uxf",
+      "original": "Sequence diagrams/SD05.uxf",
+      "description": "F09 quiz submission and per-question grading",
+      "originalSha256": "9f578a281d6a475405eec7ec2d071ef2fd60134d8adcee34a2a90677dd44ae94"
+    },
+    {
+      "file": "Sequence diagrams/SD06.uxf",
+      "original": "Sequence diagrams/SD06.uxf",
+      "description": "F10 calendar views, manual events and quiz scheduling",
+      "originalSha256": "9a919d2e45a67a79518d51b9ae8bf219220db7f74e7af9ed0c466f4d78d285e1"
+    },
+    {
+      "file": "UML diagrams/UML-Diagram.uxf",
+      "original": "UML diagrams/UML-Diagram.uxf",
+      "description": "Updated domain classes and all five planned patterns",
+      "originalSha256": "2c9f4668000143e0d2ed8f5129dc7af43a0d74338c5f4903127afb61e00050bf"
+    },
+    {
+      "file": "UML diagrams/Implementation-Layers.uxf",
+      "original": null,
+      "description": "Additional frontend, REST, application service and storage class view",
+      "originalSha256": null
+    },
+    {
+      "file": "Use-Case diagrams/Use-Case-Diagram.uxf",
+      "original": "Use-Case diagrams/Use-Case-Diagram.uxf",
+      "description": "Implemented F01-F10 and UC11, optional paths and AI boundary",
+      "originalSha256": "bbc4c1cb226514d0c45123494065e15436673f1325a5999ec33f63f45c503355"
+    }
+  ]
+}

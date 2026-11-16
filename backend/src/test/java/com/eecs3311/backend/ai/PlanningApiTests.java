@@ -193,7 +193,7 @@ class PlanningApiTests {
         generate(45, 4).andExpect(status().isBadGateway());
         assertThat(CALLS.get()).isEqualTo(2);
         assertThat(jdbc.queryForObject("SELECT resource_id FROM study_plans", String.class)).isEqualTo(original);
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events", Integer.class)).isEqualTo(4);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events WHERE type = 'STUDY'", Integer.class)).isEqualTo(4);
     }
     @Test void calendarBusyTimesAndExamDeadlineConstrainTheSchedule() throws Exception {
         profile(180); addEvent("BUSY", "18:00", "19:00"); addEvent("EXAM", "20:30", "21:00");
@@ -217,7 +217,7 @@ class PlanningApiTests {
         MODE.set("valid");
         String replacement = json.readTree(generate(45, 4).andExpect(status().isOk()).andReturn().getResponse().getContentAsString()).path("resourceId").asText();
         assertThat(replacement).isNotEqualTo(initial);
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events", Integer.class)).isEqualTo(4);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events WHERE type = 'STUDY'", Integer.class)).isEqualTo(4);
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events WHERE plan_id = ?", Integer.class, java.util.UUID.fromString(initial))).isZero();
     }
     @Autowired com.eecs3311.backend.planning.PlanningRepository planning;
@@ -258,15 +258,15 @@ class PlanningApiTests {
             MODE.set(mode); generate(45, 4).andExpect(status().is(mode.equals("rate") ? 429 : mode.equals("timeout") ? 504 : 502));
         }
         assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM study_plans", Integer.class)).isZero();
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events WHERE type = 'STUDY'", Integer.class)).isZero();
     }
     @Test void manualEventsAreOwnedAndGeneratedSessionsCannotBeDeletedIndividually() throws Exception {
         profile(180); String event = addEvent("BUSY", "12:00", "13:00");
         mvc.perform(delete("/api/courses/" + courseId + "/calendar-events/" + event).with(user("bob")).with(csrf())).andExpect(status().isNotFound());
         mvc.perform(delete("/api/courses/" + courseId + "/calendar-events/" + event).with(user("alice")).with(csrf())).andExpect(status().isOk());
         generate(45, 4).andExpect(status().isOk());
-        String session = jdbc.queryForObject("SELECT event_id FROM calendar_events LIMIT 1", String.class);
-        mvc.perform(delete("/api/courses/" + courseId + "/calendar-events/" + session).with(user("alice")).with(csrf())).andExpect(status().isNotFound());
+        String session = jdbc.queryForObject("SELECT event_id FROM calendar_events WHERE type='STUDY' LIMIT 1", String.class);
+        mvc.perform(delete("/api/courses/" + courseId + "/calendar-events/" + session).with(user("alice")).with(csrf())).andExpect(status().isBadRequest());
     }
     @Test void otherCoursePlansConsumeTheSameStudentsBudgetAndAvoidExistingSessions() throws Exception {
         profile(180); generate(60, 2).andExpect(status().isOk());
@@ -280,7 +280,7 @@ class PlanningApiTests {
         var generated = generate(60, 1).andExpect(status().isOk()).andReturn();
         var start = java.time.Instant.parse(json.readTree(generated.getResponse().getContentAsString()).path("sessions").get(0).path("startTime").asText());
         assertThat(start.atZone(java.time.ZoneId.of("America/Toronto")).toLocalTime()).isEqualTo(java.time.LocalTime.of(20, 0));
-        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events", Integer.class)).isEqualTo(3);
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events WHERE type = 'STUDY'", Integer.class)).isEqualTo(3);
     }
     @Test void badPlanDatesAndDurationsReturnUsefulErrorsBeforeCallingTheModel() throws Exception {
         profile(180);

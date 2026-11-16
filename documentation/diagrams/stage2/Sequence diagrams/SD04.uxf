@@ -1,0 +1,146 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<diagram program="umlet" version="15.1">
+  <zoom_level>10</zoom_level>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>20</y>
+      <w>2680</w>
+      <h>1638</h>
+    </coordinates>
+    <panel_attributes>title=SD04 A - Flashcards (F07 / UC07, AI-based)
+autoTick=true
+obj=Student~s
+obj=FlashcardPanel / CLI~ui
+obj=FlashcardController~api
+obj=FlashcardService~svc
+obj=Course~course
+obj=StudyAssistantFacade~facade
+obj=AssessmentAgent~agent
+obj=AIEngine / provider~engine
+obj=StudyResourceFactory~factory
+obj=FlashcardRepository~repo
+
+s-&gt;ui : Choose materials, maximum card count and optional topic
+ui-&gt;api : generate(courseId, FlashcardRequest), REST + CSRF
+api-&gt;svc : generate(username, courseId, request)
+svc:[Check ownership and material limits, acquire generation lock]
+svc-&gt;course : generateStudyResource(request, materials, assistant)
+course-&gt;facade : generateFlashcards(course, request, materials)
+facade-&gt;agent : generateFlashcards(...)
+combinedFragment=loop [Unused facts within shared call / time budget]~cards agent engine
+agent-&gt;engine : Generate a small batch, retry invalid batches as single cards
+engine.&gt;agent : Questions, source answers and excerpt IDs
+agent-&gt;agent + : Validate source answers, remove duplicates, one repair per batch
+agent:[Keep valid cards, skip unusable facts, continue toward the maximum]
+--=cards
+combinedFragment=alt~deck s repo; agent:[At least one valid card]
+agent.&gt;facade : FlashcardDraft, possibly smaller than requested maximum
+facade-&gt;factory : createResource(FlashcardDeck, course, draft, request)
+factory.&gt;svc : FlashcardDeck via facade and course
+svc-&gt;repo : save(deck), complete saved snapshot
+svc.&gt;ui : Saved deck via controller, with smaller-deck notice if needed
+ui.&gt;s : Show questions, reveal answers and sources, navigate cards
+..=deck; agent:[No valid cards / unrecovered provider failure]
+svc.&gt;ui : Error, earlier decks unchanged
+--=deck
+s-&gt;ui : Reopen a saved deck
+ui-&gt;api : get(courseId, deckId)
+api-&gt;svc : get(username, courseId, deckId)
+svc-&gt;repo : find(courseId, deckId), after ownership check
+repo.&gt;ui : Saved cards through service / controller, no model call</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>1738</y>
+      <w>3020</w>
+      <h>1592</h>
+    </coordinates>
+    <panel_attributes>title=SD04 B - Quiz generation (F08 / UC08, AI-based)
+autoTick=true
+obj=Student~s
+obj=QuizPanel / CLI~ui
+obj=QuizController~api
+obj=QuizService~svc
+obj=Course~course
+obj=StudyAssistantFacade~facade
+obj=AssessmentAgent~agent
+obj=QuizGenerator~generator
+obj=AIEngine / provider~engine
+obj=StudyResourceFactory~factory
+obj=QuizRepository~repo
+
+s-&gt;ui : Choose count, difficulty, topics, types and materials
+ui-&gt;api : generate(courseId, QuizRequest), REST + CSRF
+api-&gt;svc : generate(username, courseId, request)
+svc:[Check ownership, source limits and generation lock]
+svc-&gt;course : generateStudyResource(request, materials, assistant)
+course-&gt;facade : generateQuiz(course, request, materials)
+facade-&gt;agent : generateQuiz(course, request, materials)
+agent-&gt;generator : generate(course, request, materials)
+combinedFragment=loop [Source facts within call / time budget]~quiz generator engine
+generator-&gt;engine : Select a source phrase and optional MCQ distractors
+engine.&gt;generator : Structured phrase selection and distractors
+generator-&gt;generator + : Build source blank, key must restore original sentence
+generator-&gt;generator + : Validate choices, sources and uniqueness, one repair per fact
+generator:[Skip unusable facts and continue, shuffle valid MCQ choices]
+--=quiz
+combinedFragment=alt~count s repo; generator:[Exact requested count validates]
+generator.&gt;facade : QuizGenerator.Draft via AssessmentAgent
+facade-&gt;factory : createResource(Quiz, course, draft, request)
+factory.&gt;svc : Quiz via facade and course
+svc-&gt;repo : save(quiz), including private keys and source quotations
+svc.&gt;ui : quiz.startQuiz() via controller, answer keys hidden
+ui.&gt;s : Show public questions and saved quiz
+..=count; generator:[Short / invalid result or provider failure]
+svc.&gt;ui : Error, no incomplete quiz saved, earlier quizzes unchanged
+--=count</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+  <element>
+    <id>UMLSequenceAllInOne</id>
+    <coordinates>
+      <x>20</x>
+      <y>3410</y>
+      <w>1000</w>
+      <h>1374</h>
+    </coordinates>
+    <panel_attributes>title=SD04 C - Save and resume a quiz attempt (F08 / UC09, deterministic)
+autoTick=true
+obj=Student~s
+obj=QuizPanel / CLI~ui
+obj=QuizController~api
+obj=QuizService~svc
+obj=QuizRepository~repo
+
+s-&gt;ui : Start a saved quiz
+ui-&gt;api : start(course, quiz), REST + CSRF
+api-&gt;svc : start(username, course, quiz)
+svc-&gt;repo : find(course, quiz), createAttempt(quizId), ownership checked
+repo.&gt;ui : QuizAttempt.View via service / controller, keys hidden
+s-&gt;ui : Enter answers, Save draft
+ui-&gt;api : save(course, quiz, attempt, responses and version)
+api-&gt;svc : save(..., submit=false)
+svc:[Validate ownership, response IDs/types and expected version, lock attempt]
+combinedFragment=alt~draft s repo; svc:[Draft is valid and current]
+svc-&gt;repo : update(attempt), optimistic version check
+repo.&gt;ui : Saved draft via service / controller
+s-&gt;ui : Reopen attempt
+ui-&gt;api : attempt(course, quiz, attemptId)
+api-&gt;svc : attempt(username, course, quiz, attemptId)
+svc-&gt;repo : Read saved responses and version
+repo.&gt;ui : Resume draft, answer keys remain hidden
+..=draft; svc:[Stale version / invalid answer / finished attempt]
+svc.&gt;ui : Error, saved responses unchanged
+--=draft
+s:[Finish and grade follows SD05, a retake creates a new QuizAttempt]</panel_attributes>
+    <additional_attributes>
+    </additional_attributes>
+  </element>
+</diagram>
