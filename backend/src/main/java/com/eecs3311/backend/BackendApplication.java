@@ -9,6 +9,10 @@ import com.eecs3311.backend.ai.AiSettings;
 @EnableConfigurationProperties(AiSettings.class)
 public class BackendApplication {
     public static void main(String[] args) {
+        if (args.length == 1 && "--eval-session".equals(args[0])) {
+            com.eecs3311.backend.evaluation.EvalSession.main(args);
+            return;
+        }
         SpringApplication.run(BackendApplication.class, args);
     }
 }

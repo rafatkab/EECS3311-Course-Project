@@ -1,0 +1,14 @@
+{
+  "type": "local_replay_not_official",
+  "source_case_id": "case_a7fc9b900f4e4c8c8919067348809e04",
+  "preflight_execution_pass": false,
+  "docker_exit_code": 1,
+  "submitted_inputs": 0,
+  "agent_changed": false,
+  "observation": "Both model calls returned HTTP 200 and finish_reason stop, but answerable=true with empty evidence IDs. The second request included the citation repair instruction. ContentAgent rejects this combination after its one repair attempt.",
+  "limitation": "This directly diagnoses this local replay, not every earlier generic AiFailure.",
+  "path": "documentation/testing/kuma-cases/local-diagnostic-2",
+  "original_artifact_sha256": {
+    "model-observations.json": "3a7fd720ce2fab4310939854dee15645d5a442db824bad0303d054d999819183"
+  }
+}

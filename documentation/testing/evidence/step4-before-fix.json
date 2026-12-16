@@ -1,0 +1,62 @@
+{
+  "phase": "regression-before-fix",
+  "expected_failure": true,
+  "totals": {
+    "tests": 43,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suites": [
+    {
+      "suite": "com.eecs3311.backend.ai.CourseContextRetrieverTests",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.PlanningApiTests",
+      "tests": 17,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "test": "nonexistentDstAvailabilityFailsBeforeModelCallsAndPersistsNoPlanOrStudyEvents",
+          "message": "Status expected:<400> but was:<200>"
+        }
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.material.MaterialParserTests",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": []
+    },
+    {
+      "suite": "com.eecs3311.backend.planning.StudySchedulerTests",
+      "tests": 10,
+      "failures": 3,
+      "errors": 0,
+      "skipped": 0,
+      "failed_cases": [
+        {
+          "test": "nonexistentSpringForwardAvailabilityMustNotBecomeAnUnrequestedLaterSlot",
+          "message": "\nExpecting code to raise a throwable."
+        },
+        {
+          "test": "anAvailabilityEndpointInsideTheGapMustNotExtendTheWindow",
+          "message": "\nExpecting code to raise a throwable."
+        },
+        {
+          "test": "skipsAGapWindowAndUsesTheNextValidWeek",
+          "message": "\nExpecting actual:\n  [2027-03-14T07:00:00Z]\nto contain exactly (and in same order):\n  [2027-03-21T06:00:00Z]\nbut some elements were not found:\n  [2027-03-21T06:00:00Z]\nand others were not expected:\n  [2027-03-14T07:00:00Z]\n"
+        }
+      ]
+    }
+  ]
+}

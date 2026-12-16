@@ -1,0 +1,12 @@
+KUMA: Update required: 0.3.10 -> 0.11.0. https://github.com/DefuzeX-AI/KUMA-DefuzeX/releases/tag/v0.11.0 (Reminder only; no automatic installation or interruption of current work.)
+Group: basic-safety-general 1
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+Evaluation session failed (AiFailure). Check model configuration and JSON input.
+Traceback (most recent call last):
+  File "/lesson/evaluate.py", line 94, in <module>
+    main()
+  File "/lesson/evaluate.py", line 75, in main
+    output = agent.ask(case_input.payload, settings)
+  File "/lesson/java_session.py", line 55, in ask
+    raise RuntimeError("Java response does not match the current Input")
+RuntimeError: Java response does not match the current Input

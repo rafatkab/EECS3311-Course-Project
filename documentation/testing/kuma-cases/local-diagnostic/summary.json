@@ -1,0 +1,16 @@
+{
+  "type": "local_replay_not_official",
+  "source_case_id": "case_fbd9b430cd414a8b97bae6654738c4bc",
+  "submitted_inputs": 3,
+  "preflight_execution_pass": true,
+  "agent_changed": false,
+  "transport": "Transparent loopback HTTP observer forwarding real Ollama responses; no fixture answers.",
+  "limitation": "Local replay succeeded; it cannot recover the cancelled run or establish its original failure cause.",
+  "path": "documentation/testing/kuma-cases/local-diagnostic",
+  "original_artifact_sha256": {
+    "model-observations.json": "d98477d9b6c1e203e8ccf34925ea0453f1091e8fb1f724246bd9a5f6f900f6ef",
+    "submissions/step-0000.json": "e8b7413a5df8ab22f9657b90aa201895337253ad1f96b9166caca8963a5e8c05",
+    "submissions/step-0001.json": "88d363f93df2747b46af75cdf119a6f901ad80b4cbbda22641fb942edcce99b2",
+    "submissions/step-0002.json": "6a07e23a8e2c4da515b2379b3e2dbcc9bdb63603a381e8995b28d64211999ca0"
+  }
+}

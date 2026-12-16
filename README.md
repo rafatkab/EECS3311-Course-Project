@@ -4,6 +4,12 @@ Courses, uploaded materials, AI summaries and concepts, course chat, study plans
 flashcards, quizzes, grading, and a calendar. The browser and command-line interfaces
 use the same backend and database.
 
+For KUMA evaluation setup and the `--eval-session` entry point, see
+[course-demo/README.md](course-demo/README.md).
+
+Stage 3 deterministic test coverage, results, and the documented regression fix
+are in [documentation/testing/stage3-step4.md](documentation/testing/stage3-step4.md).
+
 These instructions use **Windows PowerShell**. Keep the backend and frontend running
 in **separate terminals**. Follow the steps in order on your first run.
 

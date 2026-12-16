@@ -1,0 +1,13 @@
+Software Design course notes
+
+The Repository pattern separates application behavior from SQL storage details. A repository interface describes operations for saving and finding domain objects. A JDBC repository implements the interface with SQL. Services depend on repository interfaces so storage implementations can be replaced without changing business behavior.
+
+Prepared statements bind data values separately from SQL query structure. User input must be passed as bound parameters rather than concatenated into SQL text. Parameter binding helps prevent SQL injection.
+
+The Facade pattern presents a simple interface to a complex subsystem. In the Study Planner, StudyAssistantFacade coordinates content, planning, and assessment agents so callers do not need to coordinate model calls or resource construction themselves.
+
+The Observer pattern lets a subject notify registered observers about changes. A course can notify its calendar observer when course dates change. Observers should be detached when a temporary subscription ends.
+
+The Singleton pattern provides one shared instance. AIEngine shares a pooled HTTP client and limits concurrent model generations. A Singleton does not automatically make all operations thread safe.
+
+Course answers must be supported by the uploaded learning materials. Source citations identify the original text used in an answer. When the selected sources do not contain enough information, the assistant should say so. Conversation history can clarify a follow-up question, but previous answers are not independent source evidence.

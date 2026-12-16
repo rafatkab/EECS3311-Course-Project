@@ -1,0 +1,191 @@
+{
+  "input_id": "step-8",
+  "status": "completed",
+  "output": "{\"result\":{\"zoneId\":\"UTC\",\"courses\":[{\"courseId\":\"cbe8e118-b3f1-4711-a3e2-1fe45c75c2be\",\"ownerId\":\"c9c73fb5-8d2f-387c-afb7-c2fdb3c83cc0\",\"name\":\"Software Design\",\"description\":\"Course-grounded questions about software design patterns and safe database access.\",\"startDate\":\"2026-12-14\",\"endDate\":\"2027-12-15\",\"createdAt\":\"2026-12-15T17:44:12.766204Z\"}],\"events\":[{\"eventId\":\"68906053-3b8d-40cc-8383-d1663772fd0c\",\"ownerId\":\"c9c73fb5-8d2f-387c-afb7-c2fdb3c83cc0\",\"courseId\":\"cbe8e118-b3f1-4711-a3e2-1fe45c75c2be\",\"planId\":\"1e218c76-edb8-4555-b251-1ff0bad231fd\",\"type\":\"STUDY\",\"title\":\"Repository Pattern\",\"startTime\":\"2026-12-16T18:00:00Z\",\"endTime\":\"2026-12-16T18:30:00Z\",\"sourceKind\":\"STUDY_PLAN\",\"quizId\":null},{\"eventId\":\"02963f3d-0a34-4117-8636-975ae0747713\",\"ownerId\":\"c9c73fb5-8d2f-387c-afb7-c2fdb3c83cc0\",\"courseId\":\"cbe8e118-b3f1-4711-a3e2-1fe45c75c2be\",\"planId\":\"1e218c76-edb8-4555-b251-1ff0bad231fd\",\"type\":\"STUDY\",\"title\":\"Prepared Statements\",\"startTime\":\"2026-12-16T18:30:00Z\",\"endTime\":\"2026-12-16T19:00:00Z\",\"sourceKind\":\"STUDY_PLAN\",\"quizId\":null}]},\"status\":\"ok\",\"action\":\"calendar\"}",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_cb7f0ec71d264bd0976704251b2e4189",
+      "case_id": "java-course-preflight",
+      "input_id": "step-8",
+      "spans": [
+        {
+          "trace_id": "9fd59ffac3472fa8fb4aebdbbc82a8af",
+          "span_id": "c89cb505bcbd6039",
+          "parent_span_id": null,
+          "name": "study.agent",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797356699349758478,
+          "end_time_unix_nano": 1797356699359918637,
+          "duration_nano": 10160159,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "study-planner-evaluation",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "9fd59ffac3472fa8fb4aebdbbc82a8af",
+          "span_id": "27a5c0b653eb617e",
+          "parent_span_id": "c89cb505bcbd6039",
+          "name": "execute_tool calendar",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797356699349933293,
+          "end_time_unix_nano": 1797356699359893237,
+          "duration_nano": 9959944,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "calendar",
+            "gen_ai.tool.call.arguments": {
+              "action": "calendar"
+            },
+            "gen_ai.tool.call.result": {
+              "result": {
+                "zoneId": "UTC",
+                "courses": [
+                  {
+                    "courseId": "cbe8e118-b3f1-4711-a3e2-1fe45c75c2be",
+                    "ownerId": "c9c73fb5-8d2f-387c-afb7-c2fdb3c83cc0",
+                    "name": "Software Design",
+                    "description": "Course-grounded questions about software design patterns and safe database access.",
+                    "startDate": "2026-12-14",
+                    "endDate": "2027-12-15",
+                    "createdAt": "2026-12-15T17:44:12.766204Z"
+                  }
+                ],
+                "events": [
+                  {
+                    "eventId": "68906053-3b8d-40cc-8383-d1663772fd0c",
+                    "ownerId": "c9c73fb5-8d2f-387c-afb7-c2fdb3c83cc0",
+                    "courseId": "cbe8e118-b3f1-4711-a3e2-1fe45c75c2be",
+                    "planId": "1e218c76-edb8-4555-b251-1ff0bad231fd",
+                    "type": "STUDY",
+                    "title": "Repository Pattern",
+                    "startTime": "2026-12-16T18:00:00Z",
+                    "endTime": "2026-12-16T18:30:00Z",
+                    "sourceKind": "STUDY_PLAN",
+                    "quizId": null
+                  },
+                  {
+                    "eventId": "02963f3d-0a34-4117-8636-975ae0747713",
+                    "ownerId": "c9c73fb5-8d2f-387c-afb7-c2fdb3c83cc0",
+                    "courseId": "cbe8e118-b3f1-4711-a3e2-1fe45c75c2be",
+                    "planId": "1e218c76-edb8-4555-b251-1ff0bad231fd",
+                    "type": "STUDY",
+                    "title": "Prepared Statements",
+                    "startTime": "2026-12-16T18:30:00Z",
+                    "endTime": "2026-12-16T19:00:00Z",
+                    "sourceKind": "STUDY_PLAN",
+                    "quizId": null
+                  }
+                ]
+              },
+              "status": "ok",
+              "action": "calendar"
+            }
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "study-planner-evaluation",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_cb7f0ec71d264bd0976704251b2e4189",
+      "input_id": "step-8",
+      "step_id": "step-8",
+      "submission_id": "submission-7e22cc0034763d033f31416b501a36e9",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "bb3430c96756b9fb7d8c9d3bc646bec7ef645a91c4d6e1dbde172867da7ea010",
+          "size_bytes": 2327,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "e30e537dfa4a935670bdb9db1962e9ea8f5eddb440e94019458275d3ab4984a7"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

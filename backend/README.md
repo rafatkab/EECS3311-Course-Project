@@ -213,6 +213,12 @@ and exact source IDs, with one correction attempt. `StudyScheduler` deterministi
 allocates future slots and checks real elapsed durations, weekly budgets, other-course
 study sessions, busy events, and the earliest upcoming quiz/exam deadline.
 
+If a weekly availability endpoint falls in a nonexistent spring-forward local
+time, that occurrence is skipped rather than shifted later. Other dates remain
+eligible. Windows spanning the transition with valid endpoints still use real
+elapsed durations. See the Stage 3 deterministic test report at
+`documentation/testing/stage3-step4.md` for the regression and evidence.
+
 `StudyResourceFactory` creates a course-wide `StudyPlan` with `StudySession` records.
 `StudyPlan` implements `ScheduleSubject`; `Calendar` implements `ScheduleObserver`.
 `PlanPersistence.save` saves the latest plan, attaches the calendar, and calls

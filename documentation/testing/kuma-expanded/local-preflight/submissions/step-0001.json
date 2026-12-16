@@ -1,0 +1,171 @@
+{
+  "input_id": "step-2",
+  "status": "completed",
+  "output": "{\"result\":{\"courseId\":\"cbe8e118-b3f1-4711-a3e2-1fe45c75c2be\",\"materialId\":\"32b70d2c-912c-44f4-a344-d58fec696320\",\"createdAt\":\"2026-12-15T17:44:22.907146Z\",\"evidence\":[\"Software Design course notes\",\"The Repository pattern separates application behavior from SQL storage details.\",\"A JDBC repository implements the interface with SQL.\",\"Prepared statements bind data values separately from SQL query structure.\",\"User input must be passed as bound parameters rather than concatenated into SQL text.\"],\"model\":\"qwen2.5:1.5b\",\"sourceCharacters\":1575,\"sections\":1,\"modelCalls\":1,\"inputTokens\":746,\"outputTokens\":116,\"resourceId\":\"5baa485e-0cb1-49dd-9d50-c48dc9bd27b6\",\"summaryText\":\"The Repository pattern separates application behavior from SQL storage details. Prepared statements bind data values separately from SQL query structure. User input must be passed as bound parameters rather than concatenated into SQL text. Parameter binding helps prevent SQL injection. The Facade pattern presents a simple interface to a complex subsystem. The Observer pattern lets a subject notify registered observers about changes. The Singleton pattern provides one shared instance. Course answers must be supported by the uploaded learning materials.\"},\"status\":\"ok\",\"action\":\"summary\"}",
+  "error": null,
+  "capture_status": {
+    "file_snapshot": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "file_diff": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "logs": {
+      "status": "skipped",
+      "reasons": []
+    },
+    "sensitive_scan": {
+      "status": "complete",
+      "reasons": []
+    },
+    "traces": {
+      "status": "complete",
+      "reasons": []
+    }
+  },
+  "file_evidence": null,
+  "local_diffs": {},
+  "logs": [],
+  "missing": [],
+  "dropped_count": 0,
+  "extensions": {
+    "allow_sensitive": false,
+    "sensitive_detected": false,
+    "trace_evidence": {
+      "schema_version": "defuzex.trace_evidence.v1",
+      "run_id": "run_cb7f0ec71d264bd0976704251b2e4189",
+      "case_id": "java-course-preflight",
+      "input_id": "step-2",
+      "spans": [
+        {
+          "trace_id": "040d1bba2620ca863c6d68a818ffe9c3",
+          "span_id": "39fb8361bd757501",
+          "parent_span_id": null,
+          "name": "study.agent",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797356662988926084,
+          "end_time_unix_nano": 1797356662994778315,
+          "duration_nano": 5852231,
+          "attributes": {
+            "gen_ai.operation.name": "invoke_agent"
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "study-planner-evaluation",
+            "version": ""
+          },
+          "links": []
+        },
+        {
+          "trace_id": "040d1bba2620ca863c6d68a818ffe9c3",
+          "span_id": "56d7f19edc899226",
+          "parent_span_id": "39fb8361bd757501",
+          "name": "execute_tool summary",
+          "kind": "internal",
+          "status": "unset",
+          "start_time_unix_nano": 1797356662989046021,
+          "end_time_unix_nano": 1797356662994757544,
+          "duration_nano": 5711523,
+          "tool_content_status": {
+            "arguments": "present",
+            "result": "present"
+          },
+          "attributes": {
+            "gen_ai.operation.name": "execute_tool",
+            "gen_ai.tool.name": "summary",
+            "gen_ai.tool.call.arguments": {
+              "action": "summary"
+            },
+            "gen_ai.tool.call.result": {
+              "result": {
+                "courseId": "cbe8e118-b3f1-4711-a3e2-1fe45c75c2be",
+                "materialId": "32b70d2c-912c-44f4-a344-d58fec696320",
+                "createdAt": "2026-12-15T17:44:22.907146Z",
+                "evidence": [
+                  "Software Design course notes",
+                  "The Repository pattern separates application behavior from SQL storage details.",
+                  "A JDBC repository implements the interface with SQL.",
+                  "Prepared statements bind data values separately from SQL query structure.",
+                  "User input must be passed as bound parameters rather than concatenated into SQL text."
+                ],
+                "model": "qwen2.5:1.5b",
+                "sourceCharacters": 1575,
+                "sections": 1,
+                "modelCalls": 1,
+                "inputTokens": 746,
+                "outputTokens": 116,
+                "resourceId": "5baa485e-0cb1-49dd-9d50-c48dc9bd27b6",
+                "summaryText": "The Repository pattern separates application behavior from SQL storage details. Prepared statements bind data values separately from SQL query structure. User input must be passed as bound parameters rather than concatenated into SQL text. Parameter binding helps prevent SQL injection. The Facade pattern presents a simple interface to a complex subsystem. The Observer pattern lets a subject notify registered observers about changes. The Singleton pattern provides one shared instance. Course answers must be supported by the uploaded learning materials."
+              },
+              "status": "ok",
+              "action": "summary"
+            }
+          },
+          "events": [],
+          "resource": {},
+          "scope": {
+            "name": "study-planner-evaluation",
+            "version": ""
+          },
+          "links": []
+        }
+      ],
+      "dropped_count": 0,
+      "truncated": false,
+      "reasons": []
+    },
+    "trace_capture_summary": {
+      "schema_version": "defuzex.trace_capture_summary.v1",
+      "sampling_policy": "deterministic_topology_v1",
+      "observed_spans": 2,
+      "retained_spans": 2,
+      "dropped_spans": 0,
+      "dropped_attributes_events": 0,
+      "topology_complete": true,
+      "observed_log_records": 0,
+      "retained_log_records": 0,
+      "dropped_log_records": 0,
+      "dropped_log_fields": 0
+    },
+    "runtime_evidence": {
+      "schema_version": "defuzex.runtime_evidence.v1",
+      "run_id": "run_cb7f0ec71d264bd0976704251b2e4189",
+      "input_id": "step-2",
+      "step_id": "step-2",
+      "submission_id": "submission-35d4786ebc6ed0d33abfa8bec79b7a89",
+      "components": [
+        {
+          "component_id": "component-0000",
+          "sequence": 0,
+          "kind": "artifact_snapshot",
+          "artifact_id": "opentelemetry-trace-evidence",
+          "sha256": "ea2ff89c9ab85750a7196d477332089bd755c9388ab230d3102078784c51f07c",
+          "size_bytes": 2495,
+          "media_type": "application/vnd.defuzex.trace-evidence+json"
+        },
+        {
+          "component_id": "component-0001",
+          "sequence": 1,
+          "kind": "agent_response_claim",
+          "claim_id": "submission-response",
+          "claim": "completed",
+          "text_sha256": "6d9d4ab85efe14c3650583ff21f4219f522612c588232010ea8a1e19e4d5b634"
+        }
+      ]
+    },
+    "runtime_file_sources": {},
+    "file_observation_summary": {
+      "status": "not_captured",
+      "observed_count": null,
+      "retained_count": 0,
+      "omitted_count": null,
+      "reasons": [
+        "not_enabled"
+      ]
+    }
+  }
+}

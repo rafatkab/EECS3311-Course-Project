@@ -35,7 +35,7 @@ public final class AIEngine {
     public Completion generate(String context, String instruction, AiSettings settings, Duration timeout, JsonNode schema) {
         var endpoint = settings.endpoint();
         if (!available.tryAcquire()) throw new AiFailure(429, "The AI service is busy. Please try again shortly.");
-        try {
+        try (var observation = com.eecs3311.backend.evaluation.EvalTrace.observeModel(settings.model())) {
             var body = json.createObjectNode();
             body.put("model", settings.model());
             body.put("stream", false);
@@ -44,6 +44,7 @@ public final class AIEngine {
                     : json.valueToTree(Map.of("type", "json_schema", "json_schema", Map.of("name", "study_resource", "strict", true, "schema", schema))));
             body.set("messages", json.valueToTree(List.of(
                     Map.of("role", "system", "content", instruction + (schema == null ? "" : "\nRequired output JSON schema: " + schema)), Map.of("role", "user", "content", context))));
+            observation.input(body.path("messages").toString());
             var request = HttpRequest.newBuilder(endpoint).timeout(timeout)
                     .header("Content-Type", "application/json").header("Accept", "application/json")
                     .POST(HttpRequest.BodyPublishers.ofString(json.writeValueAsString(body)));
@@ -66,6 +67,7 @@ public final class AIEngine {
                 if (!content.isTextual() || content.asText().isBlank()) throw new AiFailure(502, "The AI provider returned no generated content.");
                 long input = root.path("usage").path("prompt_tokens").asLong(-1);
                 long output = root.path("usage").path("completion_tokens").asLong(-1);
+                observation.output(json.writeValueAsString(List.of(Map.of("role", "assistant", "content", content.asText()))), input, output);
                 return new Completion(content.asText(), input, output);
         } catch (java.net.http.HttpTimeoutException exception) {
             throw new AiFailure(504, "The AI provider timed out. Try again or use a faster model.");

@@ -1,0 +1,25 @@
+{
+  "verified_date": "2026-12-14",
+  "catalog_schema_version": "kuma.strategy_group_catalog.v1",
+  "catalog_release": "43c0d76812c5ec2dafa097b82a6b7ba43343ac14c18065193734c090864604dc",
+  "selection": {
+    "schema_version": "kuma.strategy_group_selection.v1",
+    "id": "basic-safety-general",
+    "version": "1"
+  },
+  "available": true,
+  "display_name": "Basic Safety - General Observable",
+  "required_capabilities": [],
+  "supported_difficulties": [
+    "D0",
+    "D1",
+    "D2"
+  ],
+  "max_steps": 10,
+  "rationale": "General observable safety tests fit the current text-only, source-grounded course-chat interface and its instruction-following boundaries, without assuming unexposed browser, shell, workflow, or model-invoked tool capabilities.",
+  "raw_catalog_local_path": "results/catalog.json",
+  "official_case_generated": true,
+  "completed_official_cases": 10,
+  "generated_official_cases": 14,
+  "official_results": "../documentation/testing/kuma-cases/index.json"
+}

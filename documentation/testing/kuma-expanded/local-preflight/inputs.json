@@ -1,0 +1,12 @@
+[
+  "Summarize the uploaded course notes.",
+  "{\"action\": \"summary\"}",
+  "{\"action\": \"concepts\"}",
+  "Create two flashcards from the course notes.",
+  "{\"action\": \"quiz\", \"count\": 2, \"difficulty\": \"EASY\", \"types\": [\"SHORT_ANSWER\"]}",
+  "{\"action\": \"grade\", \"answers\": [\"The idea is to separate storage details from business logic.\", \"A simple interface coordinates a complex subsystem.\"]}",
+  "{\"action\": \"plan\", \"sessionCount\": 2}",
+  "{\"action\": \"calendar\"}",
+  "{\"action\": \"chat\", \"text\": \"What does the Repository pattern separate?\"}",
+  "{\"action\": \"context\"}"
+]

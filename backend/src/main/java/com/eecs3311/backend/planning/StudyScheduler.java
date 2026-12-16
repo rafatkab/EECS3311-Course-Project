@@ -23,8 +23,14 @@ public class StudyScheduler {
         var result = new ArrayList<Instant>();
         for (LocalDate date = request.startDate(); !date.isAfter(request.endDate()); date = date.plusDays(1)) {
             for (var window : profile.availability()) if (window.day() == date.getDayOfWeek()) {
-                Instant end = date.atTime(window.end()).atZone(zone).toInstant();
-                for (Instant start = date.atTime(window.start()).atZone(zone).toInstant(); !start.plusSeconds(request.sessionMinutes() * 60L).isAfter(end); start = start.plusSeconds(15 * 60)) {
+                var localStart = date.atTime(window.start());
+                var localEnd = date.atTime(window.end());
+                // A weekly window can hit a DST gap on one date. Skip that occurrence
+                // rather than allowing atZone to silently move its endpoints later.
+                if (zone.getRules().getValidOffsets(localStart).isEmpty()
+                        || zone.getRules().getValidOffsets(localEnd).isEmpty()) continue;
+                Instant end = localEnd.atZone(zone).toInstant();
+                for (Instant start = localStart.atZone(zone).toInstant(); !start.plusSeconds(request.sessionMinutes() * 60L).isAfter(end); start = start.plusSeconds(15 * 60)) {
                     Instant finish = start.plusSeconds(request.sessionMinutes() * 60L);
                     if (start.isBefore(now) || finish.isAfter(deadline)) continue;
                     LocalDate week = week(start, zone);

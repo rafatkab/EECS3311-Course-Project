@@ -50,4 +50,37 @@ class StudySchedulerTests {
                 new StudyProfile.Availability(DayOfWeek.MONDAY, LocalTime.of(19, 0), LocalTime.of(21, 0))))).hasMessageContaining("overlap");
         assertThatThrownBy(() -> new PlanRequest(LocalDate.of(2027, 1, 1), LocalDate.of(2027, 4, 1), 45, 4, "")).hasMessageContaining("56 days");
     }
+
+    @Test void nonexistentSpringForwardAvailabilityMustNotBecomeAnUnrequestedLaterSlot() {
+        // Toronto jumps from 01:59 to 03:00 on this date: 02:00-02:30 never exists.
+        var request = new PlanRequest(LocalDate.of(2027, 3, 14), LocalDate.of(2027, 3, 14), 30, 1, "");
+        assertThatThrownBy(() -> scheduler.allocate(course,
+                profile(30, DayOfWeek.SUNDAY, LocalTime.of(2, 0), LocalTime.of(2, 30)), request,
+                List.of(), Instant.parse("2027-03-01T00:00:00Z")))
+                .isInstanceOf(com.eecs3311.backend.ai.AiFailure.class).hasMessageContaining("Not enough");
+    }
+
+    @Test void skipsAGapWindowAndUsesTheNextValidWeek() {
+        var request = new PlanRequest(LocalDate.of(2027, 3, 14), LocalDate.of(2027, 3, 21), 30, 1, "");
+        assertThat(scheduler.allocate(course,
+                profile(30, DayOfWeek.SUNDAY, LocalTime.of(2, 0), LocalTime.of(2, 30)), request,
+                List.of(), Instant.parse("2027-03-01T00:00:00Z")))
+                .containsExactly(Instant.parse("2027-03-21T06:00:00Z"));
+    }
+
+    @Test void anAvailabilityEndpointInsideTheGapMustNotExtendTheWindow() {
+        var request = new PlanRequest(LocalDate.of(2027, 3, 14), LocalDate.of(2027, 3, 14), 60, 1, "");
+        assertThatThrownBy(() -> scheduler.allocate(course,
+                profile(60, DayOfWeek.SUNDAY, LocalTime.of(1, 30), LocalTime.of(2, 30)), request,
+                List.of(), Instant.parse("2027-03-01T00:00:00Z")))
+                .isInstanceOf(com.eecs3311.backend.ai.AiFailure.class).hasMessageContaining("Not enough");
+    }
+
+    @Test void aWindowSpanningTheSpringTransitionStillUsesElapsedMinutes() {
+        var request = new PlanRequest(LocalDate.of(2027, 3, 14), LocalDate.of(2027, 3, 14), 30, 2, "");
+        assertThat(scheduler.allocate(course,
+                profile(120, DayOfWeek.SUNDAY, LocalTime.of(1, 30), LocalTime.of(3, 30)), request,
+                List.of(), Instant.parse("2027-03-01T00:00:00Z")))
+                .containsExactly(Instant.parse("2027-03-14T06:30:00Z"), Instant.parse("2027-03-14T07:00:00Z"));
+    }
 }

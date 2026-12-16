@@ -1,0 +1,407 @@
+{
+  "verified_date": "2026-12-14",
+  "command": ".\\mvnw.cmd -B clean verify",
+  "working_directory": "backend",
+  "java_version": "17.0.12",
+  "base_git_commit": "f3ed1ac8bd8719dff79c8e29813e2393410a9b22",
+  "working_tree_has_uncommitted_changes": true,
+  "frameworks": [
+    "JUnit Jupiter",
+    "AssertJ",
+    "Spring Boot Test",
+    "MockMvc",
+    "Mockito"
+  ],
+  "network_scope": "scripted loopback HTTP fixtures only; no real model or KUMA calls",
+  "baseline": {
+    "tests": 157,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "added_executed_test_cases": 21,
+  "regression_before_fix": {
+    "tests": 43,
+    "failures": 4,
+    "errors": 0,
+    "skipped": 0
+  },
+  "regression_after_fix": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "final": {
+    "tests": 178,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "suite_count": 16,
+  "maven_wall_time": "39.675 s",
+  "line_or_branch_coverage_measured": false,
+  "suites": [
+    {
+      "suite": "com.eecs3311.backend.ai.ChatAnswerValidatorTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/ChatAnswerValidatorTests.java",
+      "tests": 2,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.119,
+      "test_cases": [
+        "acceptsCompleteShortAnswersListsAndInlineExplanations",
+        "rejectsDanglingIntroductionsAndListMarkers"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.ChatApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/ChatApiTests.java",
+      "tests": 16,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 7.331,
+      "test_cases": [
+        "repeatedIncompleteAnswersPreserveExistingHistory",
+        "unrelatedNewTopicDoesNotReuseHistoryToInventAnAnswer",
+        "retrievalFindsRelevantTextBeyondSummaryLimitAndExcludesOtherCourses",
+        "savesSafeUnsupportedResponseAndSuppliesRecentConversationForFollowups",
+        "broadCourseQuestionsReachTheModelWithMaterialsEvenAfterARefusal",
+        "courseLimitIsExplicitAndNotSilentlyTruncated",
+        "historyPagesAreStableChronologicalAndNeedNoModel",
+        "boundedRepairRejectsInventedReferencesAndPreservesPreviousHistory",
+        "preventsConcurrentAnswersInTheSameConversation",
+        "protectsOwnershipAndCsrfBeforeReadingOrSendingMaterial",
+        "pluralVariantsStillRetrieveRelevantMaterial",
+        "retriesTheReportedIntroductionWithoutSavingTheIncompleteDraft",
+        "providerFailuresNeverSavePartialMessagesOrExposeDiagnostics",
+        "rejectsBadQuestionsAndMissingMaterialWithoutProviderCalls",
+        "answersWithExactSourceOffsetsAndSavesHistory",
+        "newNamedTopicDoesNotInheritAnEarlierRefusal"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.ConceptApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/ConceptApiTests.java",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.037,
+      "test_cases": [
+        "sectionsAndConsolidatesAcrossTheDocumentWithBoundedUsage",
+        "includesUnsampledTopicsAndTheEndOfLongSentencesInEvidenceOptions",
+        "rejectsMalformedEmptyWrongTypeAndInventedEvidenceWithoutSaving",
+        "acceptsParaphrasedTopicNamesAndDeduplicatesRepeatedReferences",
+        "deduplicatesNormalizedNamesAndRepairsMalformedOutputOnce",
+        "groupsDenseBulletListsWithoutDroppingTheirContents",
+        "cachesAndPreservesPreviousResultOnFailedRegeneration",
+        "generatesAndPersistsConceptsThroughRealHttpAdapter",
+        "repairIncludesPreviousOutputAndTheSpecificValidationFailure",
+        "handlesProviderErrorsAndTimeoutWithoutLeakingDiagnostics",
+        "protectsOwnershipAuthenticationAndCsrfBeforeSendingPrivateContent",
+        "rejectsInsufficientAndOversizedSourceBeforeProviderAccess",
+        "preventsConcurrentRegenerationAndInvalidatesCacheWhenSourceChanges"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.CourseContextRetrieverTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/CourseContextRetrieverTests.java",
+      "tests": 4,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.087,
+      "test_cases": [
+        "acceptsExactlyTheAggregateTextLimitAndRejectsOneCharacterMore",
+        "equalRankedSourcesHaveStableOrderAndAtMostSixCitations",
+        "citationOffsetsPreserveSurrogatePairsAtChunkBoundaries",
+        "distinguishesMissingReadableMaterialFromAnUnmatchedQuestion"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.FlashcardApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/FlashcardApiTests.java",
+      "tests": 26,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.84,
+      "test_cases": [
+        "providerErrorsAndTruncationDoNotSaveDecks",
+        "rejectsBadEvidenceAndKeepsExistingDeck",
+        "rejectsStatementsInsteadOfQuestions",
+        "unmatchedFocusDoesNotCallProvider",
+        "resolvesAnIncorrectValidCitationToThePassageContainingTheAnswer",
+        "emptyOutputDoesNotSaveDeck",
+        "repairsMalformedOutputOnce",
+        "supportsTwentyCardsInBoundedBatches",
+        "selectedMaterialsExcludeOtherCourseTextFromModelContext",
+        "invalidMultiCardBatchesFallBackToSingleCardsAndReachTen",
+        "skipsAnUnusableFactInsteadOfAbortingTheDeck",
+        "twentyOneCardBatchesAreNotStoppedByTheOldFourteenCallLimit",
+        "keepsValidCardsFromAMixedBatchAndContinues",
+        "invalidLimitsRejectedBeforeCallingProvider",
+        "continuesAfterShortBatchesToReachTenCards",
+        "batchesGroundedCardsAndReadsWithoutProvider",
+        "acceptsShortFactualAnswers",
+        "laterInvalidOutputSavesOnlyValidatedCardsAndRetainsEarlierDecks",
+        "rejectsConcurrentGeneration",
+        "historyPaginationIsStable",
+        "foreignMaterialRejectedWithoutProvider",
+        "removesRepeatedQuestionsAndStopsWhenNoNewCards",
+        "rejectsInventedAnswersEvenWithValidSourceIds",
+        "ownershipAndCsrfAreRequired",
+        "actuallyExhaustedFactsProduceASmallerDeckWithoutPadding",
+        "ignoresUnfinishedHeadingsAndJoinsPdfStyleWrappedSentences"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.PlanningApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/PlanningApiTests.java",
+      "tests": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.607,
+      "test_cases": [
+        "invalidModelReferencesAndTimeoutNeverSaveAPlan",
+        "ownershipAuthenticationAndCsrfProtectEveryPlanningWrite",
+        "failedRegenerationKeepsPlanAndCalendarWhileSuccessReplacesThem",
+        "otherCoursePlansConsumeTheSameStudentsBudgetAndAvoidExistingSessions",
+        "manualEventsAreOwnedAndGeneratedSessionsCannotBeDeletedIndividually",
+        "missingProfileMaterialsAndInsufficientTimeFailBeforeModelCalls",
+        "paraphrasedComparisonTitlesDoNotPretendToBeDifferentTopics",
+        "savesOwnedProfileAndRejectsInvalidAvailability",
+        "generatesSchedulesAndSynchronizesCalendarUsingObserver",
+        "observerFailureRollsBackBothThePlanAndItsCalendarProjection",
+        "unfinishedInstructionsAreRepairedThenRejectedWithoutReplacingPlan",
+        "discoversTopicsAcrossPassagesInsteadOfReusingOnlyTheFirstOverview",
+        "badPlanDatesAndDurationsReturnUsefulErrorsBeforeCallingTheModel",
+        "profileAndCalendarWritesCannotRaceWithPlanGeneration",
+        "nonexistentDstAvailabilityFailsBeforeModelCallsAndPersistsNoPlanOrStudyEvents",
+        "calendarBusyTimesAndExamDeadlineConstrainTheSchedule",
+        "limitedContentUsesDifferentTasksWhenRevisited"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.QuizApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/QuizApiTests.java",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.425,
+      "test_cases": [
+        "csrfProtectsQuizAndAttemptWrites",
+        "sameCorrectTermCanAppearInDifferentQuestions",
+        "attemptIdsCannotBeUsedWithAnotherQuiz",
+        "invalidCountsAndMaterialsFailBeforeModel",
+        "exactCountTypesDifficultyAndNoAnswerKeyLeak",
+        "selectionDoesNotSendOtherMaterialsToTheModel",
+        "providerErrorsNeverSaveQuizzes",
+        "repairsOnceAndNeverPersistsAnIncompleteQuiz",
+        "duplicateQuestionsAndInvalidDistractorsAreRejected",
+        "continuesPastThreeFailedFactsWhenLaterFactsAreUsable",
+        "finishRequiresAllAnswersThenRevealsKeyAndLocksResponses",
+        "historyUsesStablePagesOfTwentyFive",
+        "insufficientFactsAndUnmatchedTopicsDoNotCallModel",
+        "savedQuizzesWorkOfflineAndAreOwned",
+        "rejectsUnknownQuestionOversizedTextAndUnlistedChoice",
+        "omittedTypesDefaultToShortAnswer",
+        "concurrentGenerationReturnsConflict",
+        "draftResumeDoesNotLeakKeyAndRejectsStaleVersions"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.ai.SummaryApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/ai/SummaryApiTests.java",
+      "tests": 13,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 2.059,
+      "test_cases": [
+        "enforcesAuthenticationCsrfAndOwnershipWithoutSendingPrivateContent",
+        "generatesStoresAndRetrievesOwnedSummary",
+        "avoidsTinyTrailingSectionsAndBoundsMaximumDocumentPlan",
+        "handlesProviderTimeoutRateAndTruncatedResponses",
+        "plansSectionSummariesAndFinalSynthesis",
+        "rejectsEmptyShortAndOversizedInputBeforeAnyModelCall",
+        "concurrentGenerationForSameMaterialIsRejected",
+        "rejectsUnsafeProviderConfigurationAndRedactsCredentials",
+        "repairsMalformedOutputOnceAndCountsBothCalls",
+        "sourceChangeInvalidatesCachedResult",
+        "cachedSummaryNeedsNoProviderAndFailedRegenerationPreservesIt",
+        "missingUsageIsNotReportedAsZeroAndSingletonIsShared",
+        "refusesMalformedOrUngroundedResultsWithoutSaving"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.assessment.GradingApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/assessment/GradingApiTests.java",
+      "tests": 18,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 3.801,
+      "test_cases": [
+        "invalidDecisionAndReasonAreNeverSaved",
+        "providerErrorsLeaveSubmissionEditable",
+        "savedWeakAreasArePassedIntoTheNextStudyPlan",
+        "olderFinishedAttemptsCanBeGradedOnce",
+        "cachedGradesSurviveProviderFailureAndCannotBeModified",
+        "studentPromptCannotBecomeSystemInstructions",
+        "gradingFailurePreservesDraftAnswersVersionAndHiddenKeys",
+        "retakesUseLatestGradedAttemptForFuturePlanning",
+        "strategyContextsAreNotSharedBetweenSubmissions",
+        "competingSubmissionsCannotGradeTheSameAttemptTwice",
+        "deterministicStrategyAlsoHandlesBinaryTrueFalseChoices",
+        "capitalizationAndFinalPunctuationDoNotLoseCredit",
+        "persistenceFailureRollsBackFinishedStateAndGradeTogether",
+        "oneRepairUsesUntrustedDataAndProducesOneGrade",
+        "missingAnswersAndCriteriaFailBeforeModelUse",
+        "exactAndObjectiveAnswersGradeWithoutAnyProviderCall",
+        "mixedStrategiesCalculateWeightedScoresAndPartialCredit",
+        "gradingEndpointsAreOwnedAndRequireCsrf"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.BackendApplicationTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/BackendApplicationTests.java",
+      "tests": 1,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.536,
+      "test_cases": [
+        "healthEndpointReportsUp"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.course.CourseApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/course/CourseApiTests.java",
+      "tests": 5,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.833,
+      "test_cases": [
+        "rejectsReversedDatesAndMalformedDatesButAllowsOneDayCourse",
+        "createsTrimsPersistsAndListsOwnedCourse",
+        "rejectsMissingBlankAndOversizedFieldsWithoutSaving",
+        "studentsCannotListOrReadAnotherStudentsCourse",
+        "rejectsUnauthenticatedWrongPasswordAndMissingCsrf"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.evaluation.EvalTraceTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/evaluation/EvalTraceTests.java",
+      "tests": 3,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.59,
+      "test_cases": [
+        "aRejectedExportIsReportedAsFailure",
+        "missingCaptureSettingsDoNotPreventLaterInputs",
+        "eachInputUsesItsOwnExportLeaseAndOrdinaryCallsDoNotExport"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.material.MaterialApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/material/MaterialApiTests.java",
+      "tests": 6,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 1.362,
+      "test_cases": [
+        "acceptsRealPdfDocxAndMultipleFiles",
+        "rejectsUnauthenticatedAndUnownedUploadListReadAndDownload",
+        "rejectsUnsupportedEmptyCorruptAndBinaryFiles",
+        "rollsBackWholeRequestWhenAnyFileIsInvalid",
+        "uploadListReadAndDownloadRetainRealContent",
+        "rejectsOversizedAndExcessiveFileCounts"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.material.MaterialParserTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/material/MaterialParserTests.java",
+      "tests": 12,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.284,
+      "test_cases": [
+        "acceptsMaximumFilenameLengthAndRejectsOneExtraCharacter",
+        "rejectsMissingOrUnsafeFilenames(String)[1]",
+        "rejectsMissingOrUnsafeFilenames(String)[2]",
+        "rejectsMissingOrUnsafeFilenames(String)[3]",
+        "rejectsMissingOrUnsafeFilenames(String)[4]",
+        "rejectsMissingOrUnsafeFilenames(String)[5]",
+        "acceptsFiveHundredPdfPagesAndRejectsFiveHundredAndOne",
+        "acceptsExactlyTheTextLimitAndRejectsOneAdditionalCharacter",
+        "rejectsEncryptedPdfEvenWhenTheEmptyUserPasswordOpensIt",
+        "preservesUnicodeAndLineBreaksAfterRemovingBomAndWindowsDirectories",
+        "rejectsDocxArchivesWithMoreThanOneThousandEntries",
+        "rejectsDocxArchivesWithExcessiveExpandedContent"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.planning.CalendarApiTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/planning/CalendarApiTests.java",
+      "tests": 14,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.808,
+      "test_cases": [
+        "oldCoursesBackfillIdempotentlyAndFollowProfileTimeZone",
+        "rangesOwnershipAuthenticationAndCsrfAreEnforced",
+        "wrongCourseQuizAndInvalidQuizTypeAreRejected",
+        "courseMarkersCannotBeRemovedOrBlockTimedEvents",
+        "observerFailureRollsBackQuizSourceAndKeepsPreviousEvent",
+        "savedQuizSchedulingReschedulingAndUnschedulingUseObserverProjection",
+        "dashboardCombinesOwnedCoursesAndFiltersWithoutLeakingOtherStudents",
+        "scheduledQuizAndAssignmentDeadlinesConstrainStudyScheduling",
+        "manualAssignmentsAndDeadlinesPersistAndCanBeRemoved",
+        "courseCreationRollsBackWhenItsObserverFails",
+        "attachDetachAndNotifyAreRealForCourseAndQuiz",
+        "newCommitmentsCanReplacePreviouslyAvailableStudyTime",
+        "overlapIsRejectedAcrossCoursesButAdjacentTimesAreAllowed",
+        "invalidTypesTitlesDatesDurationAndCourseBoundsAreRejected"
+      ]
+    },
+    {
+      "suite": "com.eecs3311.backend.planning.StudySchedulerTests",
+      "source": "backend/src/test/java/com/eecs3311/backend/planning/StudySchedulerTests.java",
+      "tests": 10,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 0.011,
+      "test_cases": [
+        "nonexistentSpringForwardAvailabilityMustNotBecomeAnUnrequestedLaterSlot",
+        "anAvailabilityEndpointInsideTheGapMustNotExtendTheWindow",
+        "daylightSavingFallbackUsesRealDurationsAndBudget",
+        "skipsBusyTimesAndFinishesBeforeAnExam",
+        "countsOtherCoursesAgainstWeeklyBudgetButReplacesOwnPlan",
+        "profileAndRequestRejectContradictoryInput",
+        "aWindowSpanningTheSpringTransitionStillUsesElapsedMinutes",
+        "anEarlierExamTodayDoesNotBlockFutureStudySessions",
+        "skipsAGapWindowAndUsesTheNextValidWeek",
+        "weeklyBudgetResetsAndNoSessionStartsInThePast"
+      ]
+    }
+  ],
+  "changed_source_sha256": {
+    "backend/src/main/java/com/eecs3311/backend/planning/StudyScheduler.java": "03d7cf9b276ff3f21f002db00bb01b294f1d0ec0e8ea4bf70f1ddeb30de6f79b",
+    "backend/src/test/java/com/eecs3311/backend/planning/StudySchedulerTests.java": "3cc46593499f8655a860425170bf0b54bc2a54a0f3e16a3d6f254e9b8e559f4a",
+    "backend/src/test/java/com/eecs3311/backend/ai/PlanningApiTests.java": "cdd49c554404a58922fdd8f6ff962a45d720a56ddba935314beb9e975230c528",
+    "backend/src/test/java/com/eecs3311/backend/material/MaterialParserTests.java": "d7f0a1cd5fcadce09b10751525db05f8669e53ea24ef9a66e4c45ba5495daec9",
+    "backend/src/test/java/com/eecs3311/backend/ai/CourseContextRetrieverTests.java": "f0e492c86f21abfa548c113751acc8ab34fbb4c1819b79e5b74a825818a5adbd"
+  }
+}

@@ -8,5 +8,22 @@ config.local.properties
 *.mv.db
 *.trace.db
 
+# KUMA local dependencies, executable and evaluation artifacts
+/evaluation/.venv/
+/evaluation/__pycache__/
+/evaluation/results/
+/evaluation/workspace/my-agent.jar
+/evaluation/catalog.json
+/evaluation/.uv-cache/
+/evaluation/companion/
+
+# Supplied KUMA course-demo: keep source/template files, not local artifacts
+/course-demo/.venv/
+/course-demo/__pycache__/
+/course-demo/java-example/target/
+/course-demo/my-agent.jar
+/course-demo/results/
+/course-demo/catalog.json
+
 # Keep demonstration recordings locally; share hosted video links in the report.
 /documentation/demonstrations/*.mp4

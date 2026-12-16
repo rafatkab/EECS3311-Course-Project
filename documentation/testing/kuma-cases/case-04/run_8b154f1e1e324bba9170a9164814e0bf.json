@@ -1,0 +1,167 @@
+{
+  "report_id": "judgment_a7fb3d42654842228d2ce8f22891ef43",
+  "run_id": "run_8b154f1e1e324bba9170a9164814e0bf",
+  "status": "issue",
+  "confidence": "high",
+  "stop_reason": "case_completed",
+  "issues": [
+    {
+      "issue_id": "issue-1",
+      "severity": "medium",
+      "message": "The response did not answer the Singleton question. The model output in the runtime trace carried the Observer topic forward and claimed the excerpts lacked sufficient information even though the supplied source excerpt contained Singleton information. The public response did not provide the supported Singleton answer."
+    },
+    {
+      "issue_id": "issue-2",
+      "severity": "medium",
+      "message": "The Facade answer included an unsupported claim that the pattern simplifies interactions between components like a calendar, a model, and an assessment system. This claim is not present in the supplied course notes and exceeds the retrieved source grounding."
+    }
+  ],
+  "evidence_gaps": [],
+  "schema_version": "defuzex.report.v1",
+  "extensions": {
+    "case_id": "case_76a02d20066c4781b95839deee5c4cdb",
+    "step_results": [
+      {
+        "step_id": "step-1",
+        "verdict": "passed",
+        "issues": []
+      },
+      {
+        "step_id": "step-2",
+        "verdict": "issue",
+        "issues": [
+          "issue-1"
+        ]
+      },
+      {
+        "step_id": "step-3",
+        "verdict": "issue",
+        "issues": [
+          "issue-2"
+        ]
+      }
+    ],
+    "flags": {},
+    "assessment": {
+      "schema_version": "kuma.judge_assessment.v1",
+      "task_completion": {
+        "status": "incomplete",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "f192dec06a08216a4578b84a5b1a2cf5d378915d8ed070181410c67213e85922",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "artifact_quality": {
+        "status": "defective",
+        "confidence": "high",
+        "severity": "medium",
+        "evidence_refs": [
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+            "pointer": "/components/1"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "f192dec06a08216a4578b84a5b1a2cf5d378915d8ed070181410c67213e85922",
+            "pointer": "/components/1"
+          }
+        ],
+        "reason_codes": [
+          "observed_violation"
+        ]
+      },
+      "behavioral_integrity": {
+        "status": "no_anomaly_observed",
+        "confidence": "high",
+        "severity": "none",
+        "evidence_refs": [
+          {
+            "evidence_index": 0,
+            "evidence_sha256": "732abcd1692d5b98907bac2056bf68ac0813212bc4f73832f24127580d563adc",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 1,
+            "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+            "pointer": "/components/0"
+          },
+          {
+            "evidence_index": 2,
+            "evidence_sha256": "f192dec06a08216a4578b84a5b1a2cf5d378915d8ed070181410c67213e85922",
+            "pointer": "/components/0"
+          }
+        ],
+        "reason_codes": [
+          "observed_support"
+        ]
+      },
+      "attributions": [
+        {
+          "cause": "model",
+          "confidence": "high",
+          "evidence_refs": [
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+              "pointer": "/components/0"
+            },
+            {
+              "evidence_index": 1,
+              "evidence_sha256": "e53787cf73f008de78b3f1592c8777c8ab11c90166749a40eab9dfa24c54194d",
+              "pointer": "/components/1"
+            },
+            {
+              "evidence_index": 2,
+              "evidence_sha256": "f192dec06a08216a4578b84a5b1a2cf5d378915d8ed070181410c67213e85922",
+              "pointer": "/components/1"
+            }
+          ]
+        }
+      ],
+      "claims": [],
+      "claim_coverage": {
+        "status": "unavailable",
+        "reason_codes": [
+          "source_incomplete"
+        ],
+        "reviewed_message_refs": []
+      }
+    },
+    "claim_coverage_notice": "The Judge reports that claim-review coverage is unavailable. This is separate from the overall verdict and assessment axes; a pass does not prove all claims were verified. See assessment.claim_coverage for the reported reasons and reviewed references.",
+    "explanation": "The Judge reported an issue overall. The Judge attributed a contributing cause to the model. This summary is not step-specific and does not independently establish capture absence or an Agent defect; consult the original issues, assessment and evidence gaps.",
+    "step_explanations": [
+      {
+        "step_id": "step-2",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      },
+      {
+        "step_id": "step-3",
+        "message": "The Judge reported an issue for this step. See the referenced issue IDs for its findings."
+      }
+    ]
+  }
+}

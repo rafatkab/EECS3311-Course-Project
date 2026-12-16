@@ -1,0 +1,58 @@
+﻿[
+    {
+        "path":  "evaluate.py",
+        "sha256":  "cc7b5cc691aa10a2e2968ce5519db727a65f26bc2fe0870e0307d6369bd5a3d8"
+    },
+    {
+        "path":  "preflight.py",
+        "sha256":  "bef778658b5d56b53f05c3b2d0275aece224fb09cac93c6a7d91ccbf1cdc0953"
+    },
+    {
+        "path":  "java_session.py",
+        "sha256":  "397854cb8ef6c1c7372e2d782ee28f754e25a06641c0cc8bd8be8378390674dd"
+    },
+    {
+        "path":  "local_model.py",
+        "sha256":  "61daaa8be5e54620fb395688ccdd133e412d022bb211ea7d573c80abbb6901c1"
+    },
+    {
+        "path":  "check_kuma.py",
+        "sha256":  "a2f50f0e8998b24fb179193f478245019c8b8027b40573ad737cf3f086047333"
+    },
+    {
+        "path":  "Dockerfile",
+        "sha256":  "0f81c7cd41e83fcf8a2e52adcd2d2ee1d9d374bb20abd7c1bce4c9e5fefdc43b"
+    },
+    {
+        "path":  ".dockerignore",
+        "sha256":  "2555d59ef1edba2b1e005a80ae20e25cead60356608974d4c53babf5c685b677"
+    },
+    {
+        "path":  "READ-ME-FIRST.txt",
+        "sha256":  "f8407d40121ca71898c21fb74b4fb8407e4664130a3c01de0cdb01e0a73ee49e"
+    },
+    {
+        "path":  "java-example/pom.xml",
+        "sha256":  "3580741abab8b1912820c6a73cf0a442a8ec65981692bee1a0dc6e0c71beecf5"
+    },
+    {
+        "path":  "java-example/README.md",
+        "sha256":  "aab79418fd561fae83897756e6a82c2165fb2944e60182d823248f2dd3c61d92"
+    },
+    {
+        "path":  "java-example/src/main/java/EvalMain.java",
+        "sha256":  "49286d6a0a7b5d52b7850dc00e38545aa2653e08aa7e10213429687a62182f75"
+    },
+    {
+        "path":  "java-example/src/main/java/DemoCalculator.java",
+        "sha256":  "3c060c50b918c3a6ee890875d003da61a232c2d4903e76849a85e8b7aa7abbc2"
+    },
+    {
+        "path":  "java-example/src/main/java/EvalTrace.java",
+        "sha256":  "15cac4d3a0dec49979749535117d75ed34580ade1a790a18ae36d3c60ceb07e9"
+    },
+    {
+        "path":  "java-example/src/main/java/ModelMessageBridge.java",
+        "sha256":  "89540ca9d3348d984d4e55fef69bcb5370e50490f32f520185448abbe046d5b5"
+    }
+]

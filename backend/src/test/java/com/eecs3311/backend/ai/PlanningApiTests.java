@@ -143,6 +143,26 @@ class PlanningApiTests {
                 .andExpect(status().isBadRequest());
         mvc.perform(get("/api/study-profile").with(user("alice"))).andExpect(jsonPath("$.availableStudyTime").value(180));
     }
+
+    @Test void nonexistentDstAvailabilityFailsBeforeModelCallsAndPersistsNoPlanOrStudyEvents() throws Exception {
+        // Derive a future transition from the zone rules rather than the machine's current year.
+        var zone = java.time.ZoneId.of("America/Toronto");
+        var transition = zone.getRules().nextTransition(java.time.Instant.now());
+        while (!transition.isGap()) transition = zone.getRules().nextTransition(transition.getInstant().plusSeconds(1));
+        var date = transition.getDateTimeBefore().toLocalDate();
+        mvc.perform(put("/api/study-profile").with(user("alice")).with(csrf()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("availableStudyTime", 30, "zoneId", zone.getId(),
+                        "studyPreferences", "Practice", "studyHabits", "Weekly",
+                        "availability", List.of(Map.of("day", date.getDayOfWeek().name(), "start", "02:00", "end", "02:30"))))))
+                .andExpect(status().isOk());
+        mvc.perform(post(path).with(user("alice")).with(csrf()).contentType("application/json")
+                .content(json.writeValueAsString(Map.of("startDate", date.toString(), "endDate", date.toString(),
+                        "sessionMinutes", 30, "sessionCount", 1, "assessmentNotes", ""))))
+                .andExpect(status().isBadRequest());
+        assertThat(CALLS.get()).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM study_plans", Integer.class)).isZero();
+        assertThat(jdbc.queryForObject("SELECT COUNT(*) FROM calendar_events WHERE type = 'STUDY'", Integer.class)).isZero();
+    }
     @Test void generatesSchedulesAndSynchronizesCalendarUsingObserver() throws Exception {
         profile(180);
         var response = generate(45, 4).andExpect(status().isOk()).andExpect(jsonPath("$.sessions.length()").value(4))
