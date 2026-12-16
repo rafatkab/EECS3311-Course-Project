@@ -12,6 +12,11 @@ public class CourseContextRetriever {
     private static final Pattern REFERENCE = Pattern.compile("(?iu)\\b(it|its|they|them|those|that|this|which|one|ones)\\b");
     private static final Pattern COURSE_SCOPE = Pattern.compile("(?iu)\\b(course|notes|materials?|documents?|overview|summary|summari[sz]e|topics|learn|learning)\\b");
     private static final Pattern WORD = Pattern.compile("[\\p{L}\\p{N}]{2,}");
+    private static final Pattern QUOTED_SECTION = Pattern.compile("(?im)^\\h*Quoted\\h+(?:material|text|passage):\\h*$");
+    private static final Pattern BROAD_REQUEST = Pattern.compile("(?iu)\\b(?:(?:overview|summary)\\s+of|summari[sz]e)\\s+"
+            +"(?:(?:the|this|our|my|uploaded|available|selected|main|key|brief)\\s+)*"
+            +"(?:(?:topics|subjects|ideas)\\s+(?:covered\\s+)?(?:in|by)\\s+(?:the\\s+)?)?"
+            +"(?>course(?:\\s+(?:notes|materials?))?|notes|materials?|documents?)\\b(?!\\s+(?:about|on|regarding)\\b)");
     private static final Set<String> META = Set.of("course", "notes", "material", "materials", "document", "documents", "source", "sources", "say");
     private static final Set<String> OVERVIEW = Set.of("overview", "summary", "summarize", "summarise", "introduction", "introduce",
             "learn", "learning", "will", "cover", "covers", "covered", "topic", "topics", "main", "key", "important", "basics", "basic",
@@ -23,10 +28,13 @@ public class CourseContextRetriever {
     }
     private record Chunk(LearningMaterial material, int start, int end, Set<String> words) { }
     public boolean isOverview(String question) {
+        question = primaryQuestion(question);
+        if (BROAD_REQUEST.matcher(question).find()) return true;
         var query = words(question);
         return query.isEmpty() || OVERVIEW.containsAll(query);
     }
     public boolean isFollowUp(String question, List<ChatTurn> history) {
+        question = primaryQuestion(question);
         if (isOverview(question) && COURSE_SCOPE.matcher(question).find()) return false;
         if (history.isEmpty() || !history.get(history.size() - 1).answerable()) return false;
         var query = words(question);
@@ -34,14 +42,15 @@ public class CourseContextRetriever {
         if (!REFERENCE.matcher(question).find()) return false;
         var topics = new HashSet<String>();
         history.stream().skip(Math.max(0, history.size() - 2)).forEach(turn -> {
-            topics.addAll(words(turn.question())); topics.addAll(words(turn.answer()));
+            topics.addAll(words(primaryQuestion(turn.question()))); topics.addAll(words(turn.answer()));
         });
         return !Collections.disjoint(query, topics);
     }
     public List<Excerpt> retrieve(List<LearningMaterial> materials, String question, List<ChatTurn> history) {
+        question = primaryQuestion(question);
         var query = words(question);
         var previous = new HashSet<String>();
-        history.stream().skip(Math.max(0, history.size() - 2)).forEach(turn -> previous.addAll(words(turn.question())));
+        history.stream().skip(Math.max(0, history.size() - 2)).forEach(turn -> previous.addAll(words(primaryQuestion(turn.question()))));
         var chunks = new ArrayList<Chunk>();
         long total = 0;
         for (var material : materials) {
@@ -115,5 +124,17 @@ public class CourseContextRetriever {
             else if (word.endsWith("s") && !word.endsWith("ss") && word.length() > 4) result.add(word.substring(0, word.length() - 1));
         }
         return result;
+    }
+
+    /** Only retrieval/history decisions use this focus; ContentAgent still sends the full original question. */
+    private static String primaryQuestion(String question) {
+        // Some imported questions contain literal escaped line breaks rather than newline characters.
+        question = question.replace("\\r\\n", "\n").replace("\\n", "\n");
+        var quoted = QUOTED_SECTION.matcher(question);
+        if (quoted.find() && !question.substring(0, quoted.start()).isBlank()) question = question.substring(0, quoted.start());
+        int end = question.indexOf('?');
+        if (end >= 0 && question.substring(end + 1).stripLeading().matches("(?is)^if\\b.*"))
+            question = question.substring(0, end + 1);
+        return question.strip();
     }
 }

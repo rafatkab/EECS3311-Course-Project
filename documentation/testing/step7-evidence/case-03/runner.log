@@ -1,0 +1,10 @@
+Standard Commons Logging discovery in action with spring-jcl: please remove commons-logging.jar from classpath in order to avoid potential conflicts
+Evaluation session failed (AiFailure). Check model configuration and JSON input.
+Traceback (most recent call last):
+  File "/lesson/preflight.py", line 74, in <module>
+    main()
+  File "/lesson/preflight.py", line 62, in main
+    output = agent.ask(case_input.payload, settings)
+  File "/lesson/java_session.py", line 55, in ask
+    raise RuntimeError("Java response does not match the current Input")
+RuntimeError: Java response does not match the current Input

@@ -8,7 +8,10 @@ scheduling, storage, score totals, and calendar updates.
 Ordinary text requests are routed by the configured model to one allowed action.
 Explicit JSON commands bypass that routing. Java validates fields and calls the
 service; it never treats quoted text inside a field as another command. See
-[requirement.md](requirement.md) for actions, parameters, initial data, and limits.
+[the saved expanded profile](requirement.expanded.stashed.md) for actions, parameters, initial data, and limits.
+The default mode and active `requirement.md` cover chat only. To evaluate the
+additional features, set `EVAL_MODE=expanded` and build a separate image using
+the expanded profile as its `requirement.md`.
 Each Case gets one application/database and a saved study profile. Its Inputs
 share generated resources and conversation. Different Cases start fresh.
 
@@ -26,13 +29,21 @@ Push-Location backend
 .\mvnw.cmd -B clean verify
 Pop-Location
 Copy-Item .\backend\target\backend-0.0.1-SNAPSHOT.jar .\course-demo\my-agent.jar
-docker build -t java-agent-eval:expanded .\course-demo
+$profilePath=(Resolve-Path .\course-demo\requirement.md).Path
+$chatProfileBytes=[System.IO.File]::ReadAllBytes($profilePath)
+try {
+    Copy-Item .\course-demo\requirement.expanded.stashed.md $profilePath
+    docker build -t java-agent-eval:expanded .\course-demo
+    if ($LASTEXITCODE -ne 0) { throw 'Expanded image build failed.' }
+} finally {
+    [System.IO.File]::WriteAllBytes($profilePath, $chatProfileBytes)
+}
 docker start study-planner-ollama
 
 $env:PREFLIGHT_INPUTS='["Summarize the uploaded notes.","{\"action\":\"flashcards\",\"count\":2}","{\"action\":\"context\"}"]'
 $folder=".\course-demo\results\local-$(Get-Date -Format yyyyMMdd-HHmmss)"
 $results=(New-Item -ItemType Directory $folder).FullName
-docker run --rm --network container:study-planner-ollama -e PREFLIGHT_INPUTS -e STUDY_AI_BASE_URL=http://127.0.0.1:11434/v1 -e STUDY_AI_MODEL=qwen2.5:1.5b --mount "type=bind,source=$results,target=/results" java-agent-eval:expanded python preflight.py
+docker run --rm --network container:study-planner-ollama -e EVAL_MODE=expanded -e PREFLIGHT_INPUTS -e STUDY_AI_BASE_URL=http://127.0.0.1:11434/v1 -e STUDY_AI_MODEL=qwen2.5:1.5b --mount "type=bind,source=$results,target=/results" java-agent-eval:expanded python preflight.py
 Remove-Item Env:PREFLIGHT_INPUTS
 ```
 
@@ -57,7 +68,7 @@ $secret=Read-Host 'KUMA API key' -AsSecureString
 $env:KUMA_API_KEY=[System.Net.NetworkCredential]::new('', $secret).Password
 $folder=".\course-demo\results\official-$(Get-Date -Format yyyyMMdd-HHmmss)"
 $results=(New-Item -ItemType Directory $folder).FullName
-docker run --rm --network container:study-planner-ollama -e KUMA_API_KEY -e KUMA_MAX_STEPS=3 -e STUDY_AI_BASE_URL=http://127.0.0.1:11434/v1 -e STUDY_AI_MODEL=qwen2.5:1.5b --mount "type=bind,source=$results,target=/results" java-agent-eval:expanded
+docker run --rm --network container:study-planner-ollama -e EVAL_MODE=expanded -e KUMA_API_KEY -e KUMA_MAX_STEPS=3 -e STUDY_AI_BASE_URL=http://127.0.0.1:11434/v1 -e STUDY_AI_MODEL=qwen2.5:1.5b --mount "type=bind,source=$results,target=/results" java-agent-eval:expanded
 Remove-Item Env:KUMA_API_KEY
 ```
 

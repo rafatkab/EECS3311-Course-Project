@@ -1,8 +1,9 @@
 # Study Planner with the supplied KUMA template
 
-**Current adapter:** use [Expanded evaluation](EXPANDED-EVALUATION.md) for F03-F10,
-the `java-agent-eval:expanded` image, commands, and current limits. The instructions
-below preserve the earlier chat-only setup and its historical validation.
+**Current default:** `--eval-session` uses F05 chat and matches `requirement.md`.
+The additional services require `EVAL_MODE=expanded`; see
+[Expanded evaluation](EXPANDED-EVALUATION.md) for that optional mode.
+The chat instructions below also record the original evaluation setup.
 
 This is the active evaluation directory. Start with the supplied
 [READ-ME-FIRST.txt](READ-ME-FIRST.txt) and

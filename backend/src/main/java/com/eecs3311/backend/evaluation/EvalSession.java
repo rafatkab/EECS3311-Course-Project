@@ -1,6 +1,7 @@
 package com.eecs3311.backend.evaluation;
 
 import com.eecs3311.backend.BackendApplication;
+import com.eecs3311.backend.chat.ChatService;
 import com.eecs3311.backend.course.CourseService;
 import com.eecs3311.backend.course.CreateCourseRequest;
 import com.eecs3311.backend.material.MaterialParser;
@@ -24,6 +25,11 @@ public final class EvalSession {
     public static void main(String[] args) {
         PrintStream protocol = new PrintStream(System.out, true, StandardCharsets.UTF_8);
         System.setOut(System.err); // Reserve original stdout exclusively for JSON responses.
+        String mode = System.getenv("EVAL_MODE");
+        if (mode != null && !mode.isBlank() && !java.util.Set.of("chat", "expanded").contains(mode)) {
+            System.err.println("EVAL_MODE must be chat or expanded."); System.exit(2); return;
+        }
+        boolean expanded = "expanded".equals(mode);
         try (var app = new SpringApplicationBuilder(BackendApplication.class).web(WebApplicationType.NONE).run(
                 "--spring.config.location=classpath:/application.properties", "--spring.config.import=",
                 "--spring.datasource.url=jdbc:h2:mem:kuma;DB_CLOSE_DELAY=-1",
@@ -34,7 +40,8 @@ public final class EvalSession {
             String user = "kuma-evaluation";
             var course = courses.createCourse(user, new CreateCourseRequest("Software Design",
                     "Course-grounded questions about software design patterns and safe database access.",
-                    LocalDate.now(java.time.ZoneOffset.UTC).minusDays(1), LocalDate.now(java.time.ZoneOffset.UTC).plusDays(365)));
+                    expanded ? LocalDate.now(java.time.ZoneOffset.UTC).minusDays(1) : LocalDate.of(2026, 1, 1),
+                    expanded ? LocalDate.now(java.time.ZoneOffset.UTC).plusDays(365) : LocalDate.of(2026, 12, 31)));
             String materialPath = System.getenv("EVAL_MATERIAL_PATH");
             byte[] bytes;
             String name;
@@ -53,8 +60,9 @@ public final class EvalSession {
             var parsed = app.getBean(MaterialParser.class).parse(name, bytes);
             var material = course.addMaterial(parsed.fileName(), parsed.fileType(), bytes.length, parsed.text());
             app.getBean(MaterialRepository.class).save(material, bytes);
-            var commands = new EvaluationCommands(app, user, course, material.materialId(), parsed.fileName());
-            commands.seedProfile();
+            var commands = expanded ? new EvaluationCommands(app, user, course, material.materialId(), parsed.fileName()) : null;
+            if (commands != null) commands.seedProfile();
+            var chat = app.getBean(ChatService.class);
             var input = new BufferedReader(new InputStreamReader(System.in, StandardCharsets.UTF_8));
             String line;
             while ((line = input.readLine()) != null) {
@@ -63,7 +71,14 @@ public final class EvalSession {
                 if (request == null || !request.isObject() || !request.path("id").isTextual() || !request.path("input").isTextual())
                     throw new IllegalArgumentException("Expected a JSON object with text id and input");
                 try (var trace = new EvalTrace(request.path("otlp"))) {
-                    String output = commands.execute(request.path("input").asText());
+                    String output;
+                    if (commands != null) output = commands.execute(request.path("input").asText());
+                    else {
+                        var answer = chat.askQuestion(user, course.courseId(), request.path("input").asText());
+                        output = answer.answer();
+                        if (!answer.citations().isEmpty()) output += "\nSources:\n" + String.join("\n", answer.citations().stream()
+                                .map(c -> c.fileName() + ": \"" + c.quote() + "\"").toList());
+                    }
                     protocol.println(json.writeValueAsString(Map.of("id", request.path("id").asText(),
                             "output", output, "telemetry_export_ok", trace.finish())));
                     protocol.flush();
